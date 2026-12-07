@@ -51,9 +51,16 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
-        <!-- Contenedor del Logo proporcionado -->
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-400 p-0.5 shadow-md flex items-center justify-center overflow-hidden">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e11d48'/><path d='M50 25 C35 45 25 55 50 75 C75 55 65 45 50 25 Z' fill='%23ffffff'/><circle cx='50' cy='45' r='8' fill='%23fbbf24'/></svg>" alt="Logo" class="w-full h-full object-cover rounded-xl bg-white">
+        <!-- Emblema Encanto Eterno -->
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-700 to-pink-500 p-0.5 shadow-md flex items-center justify-center overflow-hidden border border-amber-300">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <rect width="100" height="100" rx="20" fill="#e11d48"/>
+            <path d="M50 14 L53 23 L62 26 L53 29 L50 38 L47 29 L38 26 L47 23 Z" fill="#fff"/>
+            <path d="M50 40 C38 52 38 66 50 76 C62 66 62 52 50 40 Z" fill="#fff"/>
+            <path d="M46 74 C26 70 20 52 26 44 C36 48 44 60 46 74 Z" fill="#ffe4e6"/>
+            <path d="M54 74 C74 70 80 52 74 44 C64 48 56 60 54 74 Z" fill="#ffe4e6"/>
+            <path d="M12 58 C24 84 76 84 88 58" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
         </div>
         <div>
           <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-rose-950">Encanto Eterno</span>
@@ -122,7 +129,7 @@
     <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
   </section>
 
-  <!-- SECCIÓN 2: ESTUDIO "ARMA TU PROPIO RAMO" CON LÍMITES EXACTOS Y BOTONES 1, 2, 3... -->
+  <!-- SECCIÓN 2: ESTUDIO "ARMA TU PROPIO RAMO" -->
   <section id="arma-tu-ramo" class="bg-gradient-to-b from-pink-100/70 via-rose-50 to-amber-50/60 py-20 px-4 border-y border-pink-200/60">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-12">
@@ -131,7 +138,7 @@
         </span>
         <h2 class="text-3xl sm:text-5xl font-bold text-gray-900 font-serif-brand">Arma tu Propio Ramo</h2>
         <p class="text-gray-600 max-w-2xl mx-auto mt-2 text-sm sm:text-base">
-          Diseña tu ramo exacto seleccionando cantidad por número, color de pétalos, papel coreano y accesorios de lujo.
+          Diseña tu ramo exacto seleccionando la variedad de flor, cantidad por número, color de pétalos, papel coreano y accesorios.
         </p>
       </div>
 
@@ -140,11 +147,14 @@
         <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-xl sticky top-24">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">Escenario en Vivo</span>
-            <span id="studio-badge-qty" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">7 flores</span>
+            <div class="flex items-center gap-2">
+              <button onclick="randomizeBouquet()" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1 rounded-full border border-amber-300 transition">🎲 ¡Sorpréndeme!</button>
+              <span id="studio-badge-qty" class="text-xs font-bold bg-rose-600 text-white px-3 py-1 rounded-full">7 flores</span>
+            </div>
           </div>
 
           <div class="relative w-full aspect-square rounded-2xl bg-gradient-to-b from-pink-50 via-white to-rose-100/60 border border-pink-200 flex items-center justify-center overflow-hidden shadow-inner">
-            <svg id="bouquet-svg" viewBox="0 0 400 420" class="w-full h-full max-w-[360px] float-soft">
+            <svg id="bouquet-svg" viewBox="0 0 400 420" class="w-full h-full max-w-[370px] float-soft">
               <g id="svg-paper-back"></g>
               <g id="svg-leaves"></g>
               <g id="svg-flowers"></g>
@@ -182,7 +192,7 @@
 
         <!-- CONTROLES PASO A PASO -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- PASO 1: FLOR Y CANTIDAD CON LÍMITES EXACTOS Y BOTONES 1, 2, 3... -->
+          <!-- PASO 1 -->
           <div class="glass-card rounded-3xl p-6 shadow-md">
             <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
               <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">1</span>
@@ -199,11 +209,9 @@
                 </div>
               </div>
 
-              <!-- BOTONES RÁPIDOS 1, 2, 3... DINÁMICOS SEGÚN LÍMITE DE LA FLOR -->
               <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-white/70 rounded-xl border border-pink-200" id="studio-quick-qty-buttons"></div>
 
-              <!-- BOTÓN ESPECIAL PARA CANTIDADES FUERA DE LO USUAL -->
-              <div class="pt-2 border-t border-pink-200 flex items-center justify-between">
+              <div class="pt-2 border-t border-pink-200 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] text-gray-600">¿Quieres una cantidad mayor o diseño especial?</span>
                 <a id="special-whatsapp-btn" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center gap-1">
                   <span>💬 Cotizar por WhatsApp</span>
@@ -212,7 +220,7 @@
             </div>
           </div>
 
-          <!-- PASO 2: COLOR DE PÉTALOS -->
+          <!-- PASO 2 -->
           <div class="glass-card rounded-3xl p-6 shadow-md">
             <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
               <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">2</span>
@@ -226,7 +234,7 @@
             </div>
           </div>
 
-          <!-- PASO 3: PAPEL COREANO -->
+          <!-- PASO 3 -->
           <div class="glass-card rounded-3xl p-6 shadow-md">
             <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
               <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">3</span>
@@ -235,7 +243,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="studio-paper-options"></div>
           </div>
 
-          <!-- PASO 4: ACCESORIOS -->
+          <!-- PASO 4 -->
           <div class="glass-card rounded-3xl p-6 shadow-md">
             <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
               <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">4</span>
@@ -248,7 +256,7 @@
     </div>
   </section>
 
-  <!-- SECCIÓN INFORMATIVA DE TARIFAS DE TRANSPORTE -->
+  <!-- SECCIÓN INFORMATIVA DE TARIFAS -->
   <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center mb-10">
       <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 font-serif-brand">Tarifas de Recojo y Transporte</h2>
@@ -475,7 +483,7 @@
       <div id="owner-login-view" class="max-w-sm mx-auto text-center py-6">
         <span class="text-4xl">👑</span>
         <h3 class="text-2xl font-bold text-gray-900 mt-2 font-serif-brand">Panel Dueña • Encanto Eterno</h3>
-        <p class="text-xs text-gray-500 mt-1">Ingresa tu clave para subir fotos o ver pedidos.</p>
+        <p class="text-xs text-gray-500 mt-1">Ingresa tu clave para subir fotos o actualizar tus datos.</p>
         <input type="password" id="owner-pass-input" placeholder="Clave (por defecto: regias2026)" class="mt-4 w-full px-4 py-2.5 rounded-xl border border-gray-300 text-center text-sm">
         <button onclick="verifyOwnerPass()" class="mt-3 w-full btn-vibrant text-white font-bold py-2.5 rounded-xl">Entrar al Panel</button>
       </div>
@@ -484,12 +492,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-4">
           <div>
             <h3 class="text-2xl font-bold text-gray-900 font-serif-brand">Panel de Control</h3>
-            <p class="text-xs text-gray-500">Gestiona tus fotos y pedidos recibidos.</p>
+            <p class="text-xs text-gray-500">Gestiona tus fotos, pedidos y datos de contacto.</p>
           </div>
           <div class="flex gap-2">
             <button onclick="switchOwnerTab('photos')" id="otab-photos" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">📸 Mis Fotos</button>
             <button onclick="switchOwnerTab('orders')" id="otab-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700">📦 Pedidos (<span id="orders-count-badge">0</span>)</button>
-            <button onclick="switchOwnerTab('settings')" id="otab-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700">⚙️ Ajustes</button>
+            <button onclick="switchOwnerTab('settings')" id="otab-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700">⚙️ Mis Datos / WhatsApp</button>
           </div>
         </div>
 
@@ -525,23 +533,32 @@
         </div>
 
         <div id="owner-tab-settings" class="hidden space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">WhatsApp (con código 51)</label>
-              <input type="text" id="cfg-whatsapp" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <h4 class="font-bold text-sm text-emerald-900">📱 Actualiza tu WhatsApp y Correo</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Tu WhatsApp (ej. 51987654321)</label>
+                <input type="text" id="cfg-whatsapp" placeholder="51987654321" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Tu Correo Electrónico</label>
+                <input type="email" id="cfg-email" placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm bg-white">
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Correo electrónico</label>
-              <input type="email" id="cfg-email" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
+              <label class="block text-xs font-bold text-gray-700 mb-2">Días disponibles sin recargo:</label>
+              <div class="flex flex-wrap gap-2" id="cfg-days-checkboxes"></div>
             </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="saveBusinessSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow">
+                ✅ Guardar y Aplicar Ahora
+              </button>
+              <button onclick="copyFixedConfigSnippet()" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-200">
+                📋 Copiar línea para dejar fijo en GitHub
+              </button>
+            </div>
+            <p id="settings-saved-feedback" class="hidden text-xs font-bold text-emerald-700"></p>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-2">Días disponibles:</label>
-            <div class="flex flex-wrap gap-2" id="cfg-days-checkboxes"></div>
-          </div>
-          <button onclick="saveBusinessSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">
-            Guardar Configuración
-          </button>
         </div>
       </div>
     </div>
@@ -549,7 +566,7 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURACIÓN
+    // 1. CONFIGURACIÓN (PUEDES EDITAR AQUÍ DIRECTO SI QUIERES DEJARLO FIJO EN GITHUB)
     // =========================================================================
     const DEFAULT_CONFIG = {
       brandName: "Encanto Eterno",
@@ -557,10 +574,30 @@
       whatsappDisplay: "+51 999 999 999",
       ownerEmail: "encantoeterno.flores@gmail.com",
       ownerPassword: "regias2026",
-      availableWeekdays: [3, 5, 6] // Miércoles, Viernes, Sábado
+      availableWeekdays: [3, 5, 6]
     };
 
-    let businessConfig = JSON.parse(localStorage.getItem('ee_config')) || DEFAULT_CONFIG;
+    let businessConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem('ee_config') || '{}'));
+
+    function syncContactLinksOnPage() {
+      const cleanWa = (businessConfig.whatsappNumber || '51999999999').replace(/\D/g, '');
+      const displayWa = businessConfig.whatsappDisplay || ('+' + cleanWa);
+
+      const footerLink = document.getElementById('footer-whatsapp-link');
+      const footerDisplay = document.getElementById('footer-whatsapp-display');
+      const floatLink = document.getElementById('floating-whatsapp-link');
+
+      if (footerLink) {
+        footerLink.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola Encanto Eterno, quisiera hacer una consulta')}`;
+      }
+      if (footerDisplay) {
+        footerDisplay.textContent = displayWa;
+      }
+      if (floatLink) {
+        floatLink.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola Encanto Eterno, me interesa un ramo')}`;
+      }
+      updateStudioLimitsAndButtons();
+    }
 
     // =========================================================================
     // 2. TABLAS DE PRECIOS EXACTOS Y LÍMITES POR VARIEDAD
@@ -649,19 +686,119 @@
     function getFlowerPrice(type, qty) {
       const limit = FLOWER_LIMITS[type] || 100;
       const q = Math.max(1, Math.min(limit, parseInt(qty) || 1));
-      if (type === 'plumerias') {
-        return EXACT_PRICES.plumerias5[q];
-      }
-      if (EXACT_PRICES[type] && EXACT_PRICES[type][q] !== undefined) {
-        return EXACT_PRICES[type][q];
-      }
+      if (type === 'plumerias') return EXACT_PRICES.plumerias5[q];
+      if (EXACT_PRICES[type] && EXACT_PRICES[type][q] !== undefined) return EXACT_PRICES[type][q];
       return q * 8;
     }
 
     // =========================================================================
-    // 3. GENERADOR DE ILUSTRACIONES DE TRABAJOS
+    // 3. DIBUJOS BOTÁNICOS DETALLADOS PARA CADA TIPO DE FLOR
     // =========================================================================
+    function shadeHex(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.min(255, Math.max(0, (num >> 16) + amt));
+      const G = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+      const B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function drawSingleFlowerSVG(type, x, y, color, hasPearls = false, scale = 1) {
+      const dark = shadeHex(color, -28);
+      const light = shadeHex(color, 26);
+
+      // 1. ROSA (capas en espiral satinada)
+      if (type === 'rosas') {
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          <circle cx="0" cy="0" r="22" fill="${dark}"/>
+          <path d="M-19,-6 C-22,-20 0,-25 14,-16 C24,-8 20,14 6,20 C-10,24 -22,12 -19,-6 Z" fill="${color}" stroke="${dark}" stroke-width="1"/>
+          <path d="M-13,-9 C-8,-18 12,-17 15,-5 C18,6 6,16 -6,14 C-16,12 -18,0 -13,-9 Z" fill="${light}" stroke="${dark}" stroke-width="0.9"/>
+          <path d="M-8,-4 C-4,-12 9,-10 10,-1 C11,7 1,11 -6,7 C-10,4 -10,-1 -8,-4 Z" fill="${color}" stroke="${dark}" stroke-width="0.9"/>
+          <path d="M-3,-2 C0,-6 6,-4 5,1 C4,5 -2,5 -4,2 C-5,0 -4,-1 -3,-2 Z" fill="${dark}"/>
+          ${hasPearls ? `<circle cx="0" cy="0" r="3.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>` : ''}
+        </g>`;
+      }
+
+      // 2. TULIPÁN (copa cerrada de 3 pétalos superpuestos)
+      if (type === 'tulipanes') {
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M-15,14 C-20,-6 -10,-23 -4,-19 C0,-16 2,-6 0,14 Z" fill="${dark}"/>
+          <path d="M15,14 C20,-6 10,-23 4,-19 C0,-16 -2,-6 0,14 Z" fill="${dark}"/>
+          <path d="M-12,15 C-14,-8 -5,-25 0,-25 C5,-25 14,-8 12,15 C6,19 -6,19 -12,15 Z" fill="${color}" stroke="${light}" stroke-width="1"/>
+          <path d="M0,-23 L0,13" stroke="${light}" stroke-width="1.2" opacity="0.6"/>
+          ${hasPearls ? `<circle cx="0" cy="-2" r="2.8" fill="#ffffff"/>` : ''}
+        </g>`;
+      }
+
+      // 3. GIRASOL (16 pétalos dorados radiales + centro marrón con textura)
+      if (type === 'girasoles') {
+        let petals = '';
+        for (let i = 0; i < 16; i++) {
+          petals += `<path d="M0,-10 C-4,-18 -3,-27 0,-29 C3,-27 4,-18 0,-10 Z" fill="${color}" stroke="#b45309" stroke-width="0.6" transform="rotate(${i * 22.5})"/>`;
+        }
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          ${petals}
+          <circle cx="0" cy="0" r="11.5" fill="#451a03" stroke="#78350f" stroke-width="1.5"/>
+          <circle cx="-3" cy="-3" r="1.2" fill="#fbbf24" opacity="0.7"/>
+          <circle cx="3" cy="-2" r="1.2" fill="#fbbf24" opacity="0.7"/>
+          <circle cx="0" cy="3" r="1.2" fill="#fbbf24" opacity="0.7"/>
+          <circle cx="-4" cy="2" r="1.1" fill="#fbbf24" opacity="0.7"/>
+          <circle cx="4" cy="3" r="1.1" fill="#fbbf24" opacity="0.7"/>
+        </g>`;
+      }
+
+      // 4. PEONÍA (múltiples ondas esponjosas de pétalos con estambres)
+      if (type === 'peonias') {
+        let outer = '';
+        for (let i = 0; i < 8; i++) {
+          outer += `<path d="M-10,-8 C-14,-22 14,-22 10,-8 Z" fill="${color}" stroke="${dark}" stroke-width="0.8" transform="rotate(${i * 45})"/>`;
+        }
+        let inner = '';
+        for (let i = 0; i < 6; i++) {
+          inner += `<path d="M-7,-5 C-10,-15 10,-15 7,-5 Z" fill="${light}" stroke="${color}" stroke-width="0.7" transform="rotate(${i * 60 + 20})"/>`;
+        }
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          ${outer}
+          ${inner}
+          <circle cx="0" cy="0" r="5" fill="#fde047" stroke="#ca8a04" stroke-width="0.8"/>
+          ${hasPearls ? `<circle cx="0" cy="0" r="3" fill="#ffffff"/>` : ''}
+        </g>`;
+      }
+
+      // 5. PLUMERIA (5 o 7 pétalos en hélice con centro cálido)
+      if (type === 'plumerias' || type === 'plumerias5' || type === 'plumerias7') {
+        const countPetals = type === 'plumerias7' ? 7 : 5;
+        let blades = '';
+        for (let i = 0; i < countPetals; i++) {
+          blades += `<path d="M0,0 C-9,-7 -11,-21 -1,-24 C7,-25 10,-13 3,-2 Z" fill="${color}" stroke="${dark}" stroke-width="0.8" transform="rotate(${i * (360 / countPetals)})"/>`;
+        }
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          ${blades}
+          <circle cx="0" cy="0" r="5.5" fill="#facc15" opacity="0.85"/>
+          ${hasPearls ? `<circle cx="0" cy="0" r="3" fill="#ffffff"/>` : ''}
+        </g>`;
+      }
+
+      // 6. MARGARITA (14 pétalos finos alargados + botón amarillo central)
+      if (type === 'margaritas') {
+        let rays = '';
+        for (let i = 0; i < 14; i++) {
+          rays += `<ellipse cx="0" cy="-16" rx="3.4" ry="10.5" fill="${color}" stroke="${dark}" stroke-width="0.6" transform="rotate(${i * (360 / 14)})"/>`;
+        }
+        return `<g transform="translate(${x},${y}) scale(${scale})">
+          ${rays}
+          <circle cx="0" cy="0" r="7.5" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+          <circle cx="-2" cy="-2" r="2" fill="#fef08a" opacity="0.8"/>
+        </g>`;
+      }
+
+      return `<circle cx="${x}" cy="${y}" r="18" fill="${color}"/>`;
+    }
+
     function createWorkArtDataURL(type, petalColor, paperColor, borderColor, count, hasButterfly = true, hasPearls = false) {
+      const positions = count === 1 ? [[200, 195]] : count <= 3 ? [[200, 165], [162, 215], [238, 215]] : [[200, 148], [152, 178], [248, 178], [200, 198], [158, 232], [242, 232], [200, 246]];
+      const flowersMarkup = positions.map(([px, py]) => drawSingleFlowerSVG(type, px, py, petalColor, hasPearls, 1.05)).join('');
+
       const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
         <defs>
@@ -675,30 +812,13 @@
         <polygon points="200,375 95,185 160,110 240,110 305,185" fill="${paperColor}" opacity="0.88" stroke="${borderColor}" stroke-width="3"/>
         <ellipse cx="135" cy="185" rx="26" ry="12" transform="rotate(-35 135 185)" fill="#15803d"/>
         <ellipse cx="265" cy="185" rx="26" ry="12" transform="rotate(35 265 185)" fill="#15803d"/>
-        ${renderClusterSVG(type, petalColor, count, hasPearls)}
+        ${flowersMarkup}
         <polygon points="200,382 118,245 200,285 282,245" fill="${paperColor}" stroke="${borderColor}" stroke-width="4"/>
         <path d="M200,310 C172,292 162,326 200,316 C238,326 228,292 200,310 Z" fill="${borderColor}"/>
         <circle cx="200" cy="312" r="6" fill="#fff"/>
         ${hasButterfly ? `<g transform="translate(245,135) rotate(18)"><path d="M0,0 C-18,-22 -34,-6 -10,6 C-28,16 -14,30 0,10 C14,30 28,16 10,6 C34,-6 18,-22 0,0 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/></g>` : ''}
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    function renderClusterSVG(type, color, count, hasPearls) {
-      const positions = count === 1 ? [[200, 195]] : count <= 3 ? [[200, 165], [165, 215], [235, 215]] : [[200, 150], [155, 180], [245, 180], [200, 200], [160, 230], [240, 230], [200, 245]];
-      return positions.map(([x, y]) => {
-        if (type === 'girasoles') {
-          let petals = '';
-          for (let i = 0; i < 14; i++) {
-            petals += `<ellipse cx="${x}" cy="${y - 24}" rx="7" ry="16" fill="${color}" stroke="#b45309" stroke-width="0.8" transform="rotate(${i * (360/14)} ${x} ${y})"/>`;
-          }
-          return `<g>${petals}<circle cx="${x}" cy="${y}" r="14" fill="#451a03"/></g>`;
-        }
-        if (type === 'tulipanes') {
-          return `<g transform="translate(${x},${y})"><path d="M-16,12 C-20,-12 -6,-26 0,-22 C6,-26 20,-12 16,12 Z" fill="${color}" stroke="#ffffff55" stroke-width="1"/></g>`;
-        }
-        return `<g><circle cx="${x}" cy="${y}" r="24" fill="${color}" stroke="#00000022" stroke-width="1"/>${hasPearls ? `<circle cx="${x}" cy="${y}" r="3.2" fill="#ffffff"/>` : ''}</g>`;
-      }).join('');
     }
 
     // =========================================================================
@@ -708,9 +828,10 @@
       { id: 1, title: "Ramo 7 Rosas Lila Perladas", category: "rosas", defaultQty: 7, baseColor: "#7e22ce", description: "7 rosas eternas lila con centro de perla y mariposas doradas.", img: createWorkArtDataURL('rosas', '#7e22ce', '#c084fc', '#f3e8ff', 7, true, true) },
       { id: 2, title: "Ramo 12 Rosas Azul Rey", category: "rosas", defaultQty: 12, baseColor: "#1d4ed8", description: "Docena de rosas azul intenso con papel negro borde dorado.", img: createWorkArtDataURL('rosas', '#1d4ed8', '#1e293b', '#f8fafc', 12, true, false) },
       { id: 3, title: "Ramo 3 Girasoles Dorados", category: "girasoles", defaultQty: 3, baseColor: "#facc15", description: "3 girasoles tejidos con cinta amarilla y centro marrón.", img: createWorkArtDataURL('girasoles', '#facc15', '#ffffff', '#d97706', 3, true, false) },
-      { id: 4, title: "Ramo 3 Tulipanes Pastel", category: "tulipanes", defaultQty: 3, baseColor: "#fbcfe8", description: "Tulipanes amarillo crema y rosa con papel blanco puntos dorados.", img: createWorkArtDataURL('tulipanes', '#fbcfe8', '#ffffff', '#eab308', 3, false, false) },
+      { id: 4, title: "Ramo 3 Tulipanes Rosa Pastel", category: "tulipanes", defaultQty: 3, baseColor: "#f472b6", description: "Tulipanes satinados con papel blanco puntos dorados.", img: createWorkArtDataURL('tulipanes', '#f472b6', '#ffffff', '#eab308', 3, false, false) },
       { id: 5, title: "Dúo de Peonías Rosa Bebé", category: "peonias", defaultQty: 2, baseColor: "#f9a8d4", description: "2 peonías de múltiples pétalos satinados en rosa suave.", img: createWorkArtDataURL('peonias', '#f9a8d4', '#fff1f2', '#f472b6', 2, false, false) },
-      { id: 6, title: "Ramo 7 Plumerias Crema", category: "plumerias", defaultQty: 7, baseColor: "#fef3c7", description: "7 plumerias de 5 pétalos crema con centro perla.", img: createWorkArtDataURL('plumerias', '#fef3c7', '#c4b5fd', '#a78bfa', 7, false, true) }
+      { id: 6, title: "Ramo 7 Plumerias Crema", category: "plumerias", defaultQty: 7, baseColor: "#fef3c7", description: "7 plumerias de 5 pétalos crema con centro perla.", img: createWorkArtDataURL('plumerias', '#fef3c7', '#c4b5fd', '#a78bfa', 7, false, true) },
+      { id: 7, title: "Ramo 7 Margaritas Blancas", category: "margaritas", defaultQty: 7, baseColor: "#ffffff", description: "7 margaritas eternas con botón dorado central.", img: createWorkArtDataURL('margaritas', '#ffffff', '#fecdd3', '#e11d48', 7, true, false) }
     ];
 
     let catalogWorks = JSON.parse(localStorage.getItem('ee_works')) || INITIAL_WORKS;
@@ -842,9 +963,12 @@
       activeModalColorHex = null;
       activeModalColorName = 'Original';
 
+      const maxLimit = FLOWER_LIMITS[work.category] || 100;
       document.getElementById('modal-item-cat').textContent = CATEGORY_NAMES[work.category];
       document.getElementById('modal-item-title').textContent = work.title;
       document.getElementById('modal-item-desc').textContent = work.description || '';
+      document.getElementById('modal-qty-input').max = maxLimit;
+      document.getElementById('modal-qty-slider').max = maxLimit;
       document.getElementById('modal-qty-input').value = activeModalQty;
       document.getElementById('modal-qty-slider').value = activeModalQty;
       document.getElementById('modal-color-label').textContent = 'Original';
@@ -908,8 +1032,10 @@
     }
 
     function updateModalQty(val) {
-      activeModalQty = Math.max(1, Math.min(100, parseInt(val) || 1));
+      const maxLimit = activeModalWork ? (FLOWER_LIMITS[activeModalWork.category] || 100) : 100;
+      activeModalQty = Math.max(1, Math.min(maxLimit, parseInt(val) || 1));
       document.getElementById('modal-qty-input').value = activeModalQty;
+      document.getElementById('modal-qty-slider').value = activeModalQty;
       updateModalPriceUI();
     }
 
@@ -925,16 +1051,16 @@
     }
 
     // =========================================================================
-    // 6. ESTUDIO "ARMA TU PROPIO RAMO" CON LÍMITES EXACTOS Y BOTONES 1, 2, 3...
+    // 6. ESTUDIO "ARMA TU PROPIO RAMO"
     // =========================================================================
     const STUDIO_FLOWER_TYPES = [
-      { id: 'rosas', label: '🌹 Rosas', max: 100 },
-      { id: 'tulipanes', label: '🌷 Tulipanes', max: 30 },
-      { id: 'girasoles', label: '🌻 Girasoles', max: 12 },
-      { id: 'peonias', label: '🌸 Peonías', max: 100 },
-      { id: 'plumerias5', label: '🌺 Plumerias (5p)', max: 100 },
-      { id: 'plumerias7', label: '🌺 Plumerias (7p)', max: 100 },
-      { id: 'margaritas', label: '🌼 Margaritas', max: 100 }
+      { id: 'rosas', label: '🌹 Rosas', max: 100, defaultColor: '#dc2626', colorName: 'Rojo Pasión' },
+      { id: 'tulipanes', label: '🌷 Tulipanes', max: 30, defaultColor: '#f472b6', colorName: 'Rosa Pastel' },
+      { id: 'girasoles', label: '🌻 Girasoles', max: 12, defaultColor: '#facc15', colorName: 'Amarillo' },
+      { id: 'peonias', label: '🌸 Peonías', max: 100, defaultColor: '#db2777', colorName: 'Fucsia Intenso' },
+      { id: 'plumerias5', label: '🌺 Plumerias (5p)', max: 100, defaultColor: '#f8fafc', colorName: 'Blanco' },
+      { id: 'plumerias7', label: '🌺 Plumerias (7p)', max: 100, defaultColor: '#9333ea', colorName: 'Lila Lavanda' },
+      { id: 'margaritas', label: '🌼 Margaritas', max: 100, defaultColor: '#f8fafc', colorName: 'Blanco' }
     ];
 
     const KOREAN_PAPERS = [
@@ -956,7 +1082,7 @@
     let studioState = {
       flowerType: 'rosas',
       qty: 7,
-      colorHex: '#e11d48',
+      colorHex: '#dc2626',
       colorName: 'Rojo Pasión',
       paperId: 'rosa',
       accessories: ['mariposas', 'tarjeta']
@@ -1003,9 +1129,25 @@
     function setStudioFlowerType(type) {
       studioState.flowerType = type;
       const ftObj = STUDIO_FLOWER_TYPES.find(f => f.id === type);
-      if (studioState.qty > ftObj.max) {
-        studioState.qty = ftObj.max;
-      }
+      if (studioState.qty > ftObj.max) studioState.qty = ftObj.max;
+      studioState.colorHex = ftObj.defaultColor;
+      studioState.colorName = ftObj.colorName;
+      document.getElementById('studio-color-name').textContent = ftObj.colorName;
+      initStudioControls();
+    }
+
+    function randomizeBouquet() {
+      const ft = STUDIO_FLOWER_TYPES[Math.floor(Math.random() * STUDIO_FLOWER_TYPES.length)];
+      const col = COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
+      const pap = KOREAN_PAPERS[Math.floor(Math.random() * KOREAN_PAPERS.length)];
+      const randQty = Math.min(ft.max, Math.max(1, Math.floor(Math.random() * Math.min(ft.max, 18)) + 1));
+
+      studioState.flowerType = ft.id;
+      studioState.qty = randQty;
+      studioState.colorHex = col.hex;
+      studioState.colorName = col.name;
+      studioState.paperId = pap.id;
+      document.getElementById('studio-color-name').textContent = col.name;
       initStudioControls();
     }
 
@@ -1013,15 +1155,19 @@
       const ftObj = STUDIO_FLOWER_TYPES.find(f => f.id === studioState.flowerType) || STUDIO_FLOWER_TYPES[0];
       const maxLimit = ftObj.max;
 
-      document.getElementById('flower-limit-label').textContent = `Cantidad (Límite: 1 a ${maxLimit} flores):`;
+      const labelEl = document.getElementById('flower-limit-label');
       const inputEl = document.getElementById('studio-qty-input');
+      const quickBtnsContainer = document.getElementById('studio-quick-qty-buttons');
+      const waBtn = document.getElementById('special-whatsapp-btn');
+
+      if (!labelEl || !inputEl || !quickBtnsContainer) return;
+
+      labelEl.textContent = `Cantidad (Límite: 1 a ${maxLimit} flores):`;
       inputEl.max = maxLimit;
       if (parseInt(inputEl.value) > maxLimit) inputEl.value = maxLimit;
       studioState.qty = Math.min(maxLimit, parseInt(inputEl.value) || 1);
       inputEl.value = studioState.qty;
 
-      // Generar botones numéricos uno por uno (1, 2, 3...) hasta el límite de la flor
-      const quickBtnsContainer = document.getElementById('studio-quick-qty-buttons');
       let buttonsHtml = '';
       for (let i = 1; i <= maxLimit; i++) {
         const isActive = studioState.qty === i;
@@ -1033,9 +1179,10 @@
       }
       quickBtnsContainer.innerHTML = buttonsHtml;
 
-      // Enlace de WhatsApp para cantidad especial fuera de lo usual
-      const waUrl = `https://wa.me/${businessConfig.whatsappNumber}?text=${encodeURIComponent('Hola Encanto Eterno, deseo cotizar una cantidad especial de ' + ftObj.label + ' fuera del límite estándar.')}`;
-      document.getElementById('special-whatsapp-btn').href = waUrl;
+      const cleanWa = (businessConfig.whatsappNumber || '51999999999').replace(/\D/g, '');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola Encanto Eterno, deseo cotizar una cantidad especial de ' + ftObj.label + ' fuera del límite estándar.')}`;
+      }
     }
 
     function setStudioQty(val) {
@@ -1085,7 +1232,6 @@
         document.getElementById('studio-deposit-amount').textContent = `S/ ${(grandTotal * 0.5).toFixed(2)}`;
       } else { depNote.classList.add('hidden'); }
 
-      // Dibujar SVG del ramo
       document.getElementById('svg-paper-back').innerHTML = `
         <polygon points="200,395 65,165 135,75 200,110 265,75 335,165" fill="${paper.fill}" stroke="${paper.border}" stroke-width="5"/>
         <polygon points="200,395 88,185 155,105 245,105 312,185" fill="${paper.fill}" opacity="0.9" stroke="${paper.border}" stroke-width="3"/>
@@ -1094,6 +1240,8 @@
       document.getElementById('svg-leaves').innerHTML = `
         <ellipse cx="128" cy="180" rx="28" ry="12" transform="rotate(-35 128 180)" fill="#15803d"/>
         <ellipse cx="272" cy="180" rx="28" ry="12" transform="rotate(35 272 180)" fill="#15803d"/>
+        <ellipse cx="155" cy="138" rx="22" ry="10" transform="rotate(-55 155 138)" fill="#16a34a"/>
+        <ellipse cx="245" cy="138" rx="22" ry="10" transform="rotate(55 245 138)" fill="#16a34a"/>
       `;
 
       const visualCount = Math.min(24, studioState.qty);
@@ -1102,7 +1250,7 @@
       else {
         const rings = visualCount <= 4 ? [visualCount] : visualCount <= 10 ? [3, visualCount - 3] : [4, 8, visualCount - 12];
         rings.forEach((n, idx) => {
-          const radius = idx === 0 ? 28 : idx === 1 ? 58 : 84;
+          const radius = idx === 0 ? 32 : idx === 1 ? 64 : 90;
           for (let i = 0; i < n; i++) {
             const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
             coords.push([200 + Math.cos(angle) * radius, 195 + Math.sin(angle) * radius * 0.85]);
@@ -1110,18 +1258,12 @@
         });
       }
 
-      const baseType = studioState.flowerType.startsWith('plumerias') ? 'plumerias' : studioState.flowerType;
       const hasPearls = studioState.accessories.includes('perlas');
+      const flowerScale = visualCount === 1 ? 1.45 : visualCount <= 4 ? 1.15 : visualCount <= 10 ? 0.95 : 0.8;
 
-      document.getElementById('svg-flowers').innerHTML = coords.map(([x, y]) => {
-        if (baseType === 'girasoles') {
-          return `<g><circle cx="${x}" cy="${y}" r="16" fill="${studioState.colorHex}" stroke="#b45309" stroke-width="1"/><circle cx="${x}" cy="${y}" r="8" fill="#451a03"/></g>`;
-        }
-        return `<g>
-          <circle cx="${x}" cy="${y}" r="19" fill="${studioState.colorHex}" stroke="#00000022" stroke-width="1"/>
-          ${hasPearls ? `<circle cx="${x}" cy="${y}" r="2.8" fill="#ffffff"/>` : ''}
-        </g>`;
-      }).join('');
+      document.getElementById('svg-flowers').innerHTML = coords.map(([x, y]) =>
+        drawSingleFlowerSVG(studioState.flowerType, x, y, studioState.colorHex, hasPearls, flowerScale)
+      ).join('');
 
       document.getElementById('svg-paper-front').innerHTML = `
         <polygon points="200,400 112,250 200,295 288,250" fill="${paper.fill}" stroke="${paper.border}" stroke-width="4"/>
@@ -1134,7 +1276,11 @@
         accSVG += `<g transform="translate(200,98)"><polygon points="-24,12 -28,-10 -12,2 0,-16 12,2 28,-10 24,12" fill="#fbbf24" stroke="#b45309" stroke-width="2"/></g>`;
       }
       if (studioState.accessories.includes('mariposas')) {
-        accSVG += `<g transform="translate(132,135) rotate(-20)"><path d="M0,0 C-16,-20 -30,-5 -8,5 C-24,14 -12,26 0,8 C12,26 24,14 8,5 C30,-5 16,-20 0,0 Z" fill="#fbbf24"/></g>`;
+        accSVG += `<g transform="translate(132,135) rotate(-20)"><path d="M0,0 C-16,-20 -30,-5 -8,5 C-24,14 -12,26 0,8 C12,26 24,14 8,5 C30,-5 16,-20 0,0 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1"/></g>`;
+        accSVG += `<g transform="translate(268,145) rotate(22)"><path d="M0,0 C-14,-18 -26,-4 -7,4 C-20,12 -10,22 0,7 C10,22 20,12 7,4 C26,-4 14,-18 0,0 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1"/></g>`;
+      }
+      if (studioState.accessories.includes('luces')) {
+        accSVG += `<circle cx="155" cy="175" r="4" fill="#fef08a"/><circle cx="245" cy="180" r="4" fill="#fef08a"/><circle cx="200" cy="150" r="4" fill="#fef08a"/><circle cx="180" cy="225" r="4" fill="#fef08a"/><circle cx="225" cy="220" r="4" fill="#fef08a"/>`;
       }
       document.getElementById('svg-accessories').innerHTML = accSVG;
     }
@@ -1271,10 +1417,11 @@
       receivedOrders.unshift(newOrder);
       localStorage.setItem('ee_orders', JSON.stringify(receivedOrders));
 
+      const cleanWa = (businessConfig.whatsappNumber || '51999999999').replace(/\D/g, '');
       const messageBody = `🌸 *NUEVO PEDIDO - ENCANTO ETERNO* 🌸\n• *Cliente:* ${clientName} (${clientPhone})\n• *Modelo:* ${newOrder.title}\n• *Cantidad:* ${newOrder.qty} flores\n• *Color:* ${newOrder.colorName}\n• *Detalles:* ${newOrder.extras}\n• *Fecha:* ${deliveryDate}\n• *Transporte:* S/ ${calculatedShippingFee.toFixed(2)}\n• *TOTAL:* S/ ${grandTotal.toFixed(2)}${clientNote ? '\n• *Nota:* ' + clientNote : ''}`;
 
       if (channel === 'whatsapp') {
-        window.open(`https://wa.me/${businessConfig.whatsappNumber}?text=${encodeURIComponent(messageBody)}`, '_blank');
+        window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(messageBody)}`, '_blank');
       } else {
         window.location.href = `mailto:${businessConfig.ownerEmail}?subject=${encodeURIComponent('Nuevo Pedido - ' + clientName)}&body=${encodeURIComponent(messageBody)}`;
       }
@@ -1358,17 +1505,36 @@
     }
 
     function saveBusinessSettings() {
-      businessConfig.whatsappNumber = document.getElementById('cfg-whatsapp').value.trim().replace(/\D/g, '');
-      businessConfig.whatsappDisplay = '+' + businessConfig.whatsappNumber;
-      businessConfig.ownerEmail = document.getElementById('cfg-email').value.trim();
+      const rawWa = document.getElementById('cfg-whatsapp').value.trim().replace(/\D/g, '');
+      const rawEmail = document.getElementById('cfg-email').value.trim();
+      if (!rawWa || !rawEmail) { alert('Ingresa un número de WhatsApp y correo válidos.'); return; }
+
+      businessConfig.whatsappNumber = rawWa;
+      businessConfig.whatsappDisplay = '+' + rawWa;
+      businessConfig.ownerEmail = rawEmail;
       businessConfig.availableWeekdays = Array.from(document.querySelectorAll('.cfg-day-chk:checked')).map(c => parseInt(c.value));
+
       localStorage.setItem('ee_config', JSON.stringify(businessConfig));
-      alert('¡Ajustes guardados!');
+      syncContactLinksOnPage();
+
+      const fb = document.getElementById('settings-saved-feedback');
+      fb.textContent = `✅ ¡Actualizado! WhatsApp activo: +${rawWa} | Correo activo: ${rawEmail}`;
+      fb.classList.remove('hidden');
+      alert(`¡Datos actualizados correctamente!\nWhatsApp: +${rawWa}\nCorreo: ${rawEmail}`);
+    }
+
+    function copyFixedConfigSnippet() {
+      const rawWa = document.getElementById('cfg-whatsapp').value.trim().replace(/\D/g, '') || businessConfig.whatsappNumber;
+      const rawEmail = document.getElementById('cfg-email').value.trim() || businessConfig.ownerEmail;
+      const snippet = `whatsappNumber: "${rawWa}", whatsappDisplay: "+${rawWa}", ownerEmail: "${rawEmail}"`;
+      navigator.clipboard.writeText(snippet);
+      alert('¡Copiado! Si quieres que tus clientes en otros celulares también vean este número por defecto, reemplaza esa línea en DEFAULT_CONFIG dentro de tu archivo index.html en GitHub.');
     }
 
     // Inicialización
     renderGallery();
     initStudioControls();
+    syncContactLinksOnPage();
   </script>
 </body>
 </html>
