@@ -1003,12 +1003,46 @@
     }
 
     function applyModalPetalColor(targetHex, colorName) {
-      activeModalColorHex = targetHex; activeModalColorName = colorName;
+      activeModalColorHex = targetHex;
+      activeModalColorName = colorName;
       document.getElementById('modal-color-label').textContent = colorName;
-      if (!originalImageObj || !activeModalWork) return;
+      if (!activeModalWork) return;
 
       const canvas = document.getElementById('recolor-canvas');
       const ctx = canvas.getContext('2d');
+
+      // Si es una de las ilustraciones de muestra (SVG), redibujamos el ramo con el color exacto sin tocar las mariposas
+      if (activeModalWork.img.startsWith('data:image/svg+xml')) {
+        const paperConfigs = {
+          1: { paper: '#c084fc', border: '#f3e8ff', butterfly: true, pearls: true },
+          2: { paper: '#1e293b', border: '#f8fafc', butterfly: true, pearls: false },
+          3: { paper: '#ffffff', border: '#d97706', butterfly: true, pearls: false },
+          4: { paper: '#ffffff', border: '#eab308', butterfly: false, pearls: false },
+          5: { paper: '#fff1f2', border: '#f472b6', butterfly: false, pearls: false },
+          6: { paper: '#c4b5fd', border: '#a78bfa', butterfly: false, pearls: true },
+          7: { paper: '#fecdd3', border: '#e11d48', butterfly: true, pearls: false }
+        };
+        const cfg = paperConfigs[activeModalWork.id] || { paper: '#fbcfe8', border: '#eab308', butterfly: true, pearls: false };
+        const newSvgUrl = createWorkArtDataURL(
+          activeModalWork.category,
+          targetHex,
+          cfg.paper,
+          cfg.border,
+          activeModalWork.defaultQty,
+          cfg.butterfly,
+          cfg.pearls
+        );
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+        };
+        tempImg.src = newSvgUrl;
+        return;
+      }
+
+      // Si es una foto real subida por ti, cambia solo el color de los pétalos sin afectar hojas ni detalles dorados
+      if (!originalImageObj) return;
       ctx.drawImage(originalImageObj, 0, 0, canvas.width, canvas.height);
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const data = imgData.data;
@@ -1018,10 +1052,11 @@
       for (let i = 0; i < data.length; i += 4) {
         const r = data[i], g = data[i+1], b = data[i+2];
         const [h, s, l] = hexToHsl('#' + [r,g,b].map(x => x.toString(16).padStart(2,'0')).join(''));
-        if ((h > 0.22 && h < 0.44 && s > 0.25) || s < 0.18 || l > 0.94 || l < 0.08) continue;
+        // Ignorar verdes (hojas/tallos), blancos/grises (papel) y negros
+        if ((h > 0.20 && h < 0.46 && s > 0.20) || s < 0.16 || l > 0.93 || l < 0.08) continue;
         let diff = Math.abs(h - baseH);
         if (diff > 0.5) diff = 1 - diff;
-        if (diff < 0.14) {
+        if (diff < 0.12) {
           let newL = l;
           if (targetL > 0.88) newL = Math.min(0.95, l * 0.45 + 0.52);
           const [nr, ng, nb] = hslToRgb(targetH, Math.min(1, targetS * 0.95 + 0.05), newL);
