@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encanto Eterno | Flores de Cinta & Arte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fff9fc;
+      color: #2d1b24;
+    }
+    h1, h2, h3, .font-serif-brand {
+      font-family: 'Playfair Display', serif;
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 45%, #fb7185 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(225, 29, 72, 0.15);
+    }
+    .btn-vibrant {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-vibrant:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(190, 18, 60, 0.35);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(190, 18, 60, 0.3);
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <!-- Contenedor del Logo proporcionado -->
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-400 p-0.5 shadow-md flex items-center justify-center overflow-hidden">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e11d48'/><path d='M50 25 C35 45 25 55 50 75 C75 55 65 45 50 25 Z' fill='%23ffffff'/><circle cx='50' cy='45' r='8' fill='%23fbbf24'/></svg>" alt="Logo" class="w-full h-full object-cover rounded-xl bg-white">
+        </div>
+        <div>
+          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-rose-950">Encanto Eterno</span>
+          <p class="text-[10px] uppercase tracking-wider text-rose-600 font-bold -mt-1">Flores de Cinta & Arte</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-700">
+        <a href="#catalogo" class="hover:text-rose-600 transition">Galería & Color</a>
+        <a href="#arma-tu-ramo" class="hover:text-rose-600 transition">🎨 Arma tu Ramo</a>
+        <a href="#como-funciona" class="hover:text-rose-600 transition">Entregas y Tarifas</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openOwnerModal()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 transition flex items-center gap-1.5 border border-amber-300">
+          <span>👑</span> <span>Panel Dueña</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO LLAMATIVO -->
+  <section class="gradient-hero text-white py-16 sm:py-24 px-4 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold tracking-wide mb-4 shadow-sm">
+        ✨ Hechas a mano pétalo a pétalo • Eternas e inolvidables ✨
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 drop-shadow-sm font-serif-brand">
+        Encanto Eterno — Regala arte en cada flor
+      </h1>
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-pink-50 mb-8 font-medium">
+        Sorprende con ramos que nunca se marchitan. Explora nuestros trabajos realizados, prueba cómo cambian de color en vivo o diviértete diseñando tu propio ramo paso a paso.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#catalogo" class="px-7 py-3.5 rounded-full bg-white text-rose-700 font-bold shadow-lg hover:bg-pink-50 transition">
+          Ver Catálogo y Cambiar Color
+        </a>
+        <a href="#arma-tu-ramo" class="px-7 py-3.5 rounded-full bg-amber-400 text-rose-950 font-bold shadow-lg hover:bg-amber-300 transition">
+          ✨ Armar mi Propio Ramo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: CATÁLOGO Y PROBADOR DE COLOR -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-rose-600 bg-rose-50 px-3 py-1 rounded-full">Evidencias Reales</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 font-serif-brand">Nuestros Trabajos</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mt-2 text-sm sm:text-base">
+        Filtra por tipo de flor y haz clic en <strong>"Personalizar Color"</strong> para cambiar el tono de los pétalos al instante.
+      </p>
+    </div>
+
+    <!-- BOTONES DE FILTRO -->
+    <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="category-filters">
+      <button onclick="filterGallery('todos')" data-cat="todos" class="cat-btn tab-active px-5 py-2.5 rounded-full text-sm font-bold transition">✨ Todos</button>
+      <button onclick="filterGallery('rosas')" data-cat="rosas" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌹 Rosas</button>
+      <button onclick="filterGallery('tulipanes')" data-cat="tulipanes" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌷 Tulipanes</button>
+      <button onclick="filterGallery('girasoles')" data-cat="girasoles" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌻 Girasoles</button>
+      <button onclick="filterGallery('peonias')" data-cat="peonias" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌸 Peonías</button>
+      <button onclick="filterGallery('plumerias')" data-cat="plumerias" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌺 Plumerias</button>
+      <button onclick="filterGallery('margaritas')" data-cat="margaritas" class="cat-btn bg-white text-gray-700 border border-pink-200 hover:border-rose-400 px-5 py-2.5 rounded-full text-sm font-bold transition">🌼 Margaritas</button>
+    </div>
+
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- SECCIÓN 2: ESTUDIO "ARMA TU PROPIO RAMO" CON LÍMITES EXACTOS Y BOTONES 1, 2, 3... -->
+  <section id="arma-tu-ramo" class="bg-gradient-to-b from-pink-100/70 via-rose-50 to-amber-50/60 py-20 px-4 border-y border-pink-200/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+          ✨ Estudio Mágico de Creación
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-gray-900 font-serif-brand">Arma tu Propio Ramo</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto mt-2 text-sm sm:text-base">
+          Diseña tu ramo exacto seleccionando cantidad por número, color de pétalos, papel coreano y accesorios de lujo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- VISTA PREVIA ESTILO JUEGO -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-xl sticky top-24">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">Escenario en Vivo</span>
+            <span id="studio-badge-qty" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">7 flores</span>
+          </div>
+
+          <div class="relative w-full aspect-square rounded-2xl bg-gradient-to-b from-pink-50 via-white to-rose-100/60 border border-pink-200 flex items-center justify-center overflow-hidden shadow-inner">
+            <svg id="bouquet-svg" viewBox="0 0 400 420" class="w-full h-full max-w-[360px] float-soft">
+              <g id="svg-paper-back"></g>
+              <g id="svg-leaves"></g>
+              <g id="svg-flowers"></g>
+              <g id="svg-paper-front"></g>
+              <g id="svg-accessories"></g>
+            </svg>
+          </div>
+
+          <div class="mt-5 p-4 rounded-2xl bg-white border border-pink-100 shadow-sm space-y-1.5">
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>Ramo (<span id="summary-flower-label">7 Rosas</span>):</span>
+              <span id="summary-flowers-price" class="font-semibold text-gray-900">S/ 50.00</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>Papel Coreano (<span id="summary-paper-label">Rosa Pastel</span>):</span>
+              <span id="summary-paper-price" class="font-semibold text-gray-900">Incluido</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>Accesorios:</span>
+              <span id="summary-acc-price" class="font-semibold text-gray-900">S/ 2.00</span>
+            </div>
+            <div class="border-t border-dashed border-pink-200 pt-2.5 flex items-center justify-between">
+              <span class="font-bold text-gray-900">Total del Ramo:</span>
+              <span id="summary-total-price" class="text-2xl font-extrabold text-rose-600">S/ 52.00</span>
+            </div>
+            <p id="studio-deposit-note" class="hidden mt-2 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+              ⚠️ Ramo grande (30+ flores): requiere 50% de adelanto (<span id="studio-deposit-amount">S/ 0</span>).
+            </p>
+          </div>
+
+          <button onclick="orderFromStudio()" class="mt-4 w-full btn-vibrant text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-base">
+            <span>🛍️ Confirmar Ramo y Elegir Fecha</span>
+          </button>
+        </div>
+
+        <!-- CONTROLES PASO A PASO -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- PASO 1: FLOR Y CANTIDAD CON LÍMITES EXACTOS Y BOTONES 1, 2, 3... -->
+          <div class="glass-card rounded-3xl p-6 shadow-md">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
+              <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+              Selecciona la Flor y la Cantidad Exacta
+            </h3>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5" id="studio-flower-types"></div>
+
+            <div class="bg-pink-50/80 p-4 rounded-2xl border border-pink-200 space-y-3">
+              <div class="flex justify-between items-center">
+                <label id="flower-limit-label" class="text-xs font-bold text-rose-900">Cantidad (Límite: 1 a 100 flores):</label>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="studio-qty-input" min="1" max="100" value="7" onchange="setStudioQty(this.value)" class="w-16 text-center font-bold text-sm bg-white border border-pink-300 rounded-lg py-1">
+                </div>
+              </div>
+
+              <!-- BOTONES RÁPIDOS 1, 2, 3... DINÁMICOS SEGÚN LÍMITE DE LA FLOR -->
+              <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-white/70 rounded-xl border border-pink-200" id="studio-quick-qty-buttons"></div>
+
+              <!-- BOTÓN ESPECIAL PARA CANTIDADES FUERA DE LO USUAL -->
+              <div class="pt-2 border-t border-pink-200 flex items-center justify-between">
+                <span class="text-[11px] text-gray-600">¿Quieres una cantidad mayor o diseño especial?</span>
+                <a id="special-whatsapp-btn" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center gap-1">
+                  <span>💬 Cotizar por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2: COLOR DE PÉTALOS -->
+          <div class="glass-card rounded-3xl p-6 shadow-md">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
+              <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+              Color de los Pétalos
+            </h3>
+            <div class="flex flex-wrap items-center gap-3" id="studio-color-swatches"></div>
+            <div class="mt-4 flex items-center gap-3">
+              <label class="text-xs font-semibold text-gray-600">O elige tu color libre:</label>
+              <input type="color" id="studio-custom-color" value="#e11d48" oninput="setStudioColor(this.value, 'Personalizado')" class="w-10 h-10 rounded-lg cursor-pointer border-0">
+              <span id="studio-color-name" class="text-sm font-bold text-rose-600">Rojo Pasión</span>
+            </div>
+          </div>
+
+          <!-- PASO 3: PAPEL COREANO -->
+          <div class="glass-card rounded-3xl p-6 shadow-md">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
+              <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+              Papel Coreano de Envoltura
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="studio-paper-options"></div>
+          </div>
+
+          <!-- PASO 4: ACCESORIOS -->
+          <div class="glass-card rounded-3xl p-6 shadow-md">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 font-serif-brand">
+              <span class="w-7 h-7 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">4</span>
+              Accesorios de Lujo
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="studio-accessories-options"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INFORMATIVA DE TARIFAS DE TRANSPORTE -->
+  <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 font-serif-brand">Tarifas de Recojo y Transporte</h2>
+      <p class="text-gray-600 text-sm mt-1">Transparencia absoluta en cada entrega</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-emerald-200 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-3">✅</div>
+        <h3 class="font-bold text-lg text-gray-900">Días Disponibles: S/ 0</h3>
+        <p class="text-sm text-gray-600 mt-1">En nuestros días programados de entrega no tienes ningún recargo extra de transporte.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-3">🛵</div>
+        <h3 class="font-bold text-lg text-gray-900">Día No Disponible (3+ pedidos): +S/ 5</h3>
+        <p class="text-sm text-gray-600 mt-1">Si escoges un día fuera de disponibilidad pero ya hay 3 o más pedidos ese día, el transporte es de solo <strong>S/ 5</strong>.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-rose-200 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-3">🚕</div>
+        <h3 class="font-bold text-lg text-gray-900">Día No Disponible (Pedido Único): +S/ 14</h3>
+        <p class="text-sm text-gray-600 mt-1">Si escoges un día sin disponibilidad y eres el único pedido de esa fecha, el recargo de movilidad es de <strong>S/ 14</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto bg-rose-950 text-pink-100 py-12 px-4 border-t border-rose-900">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-600 flex items-center justify-center text-white font-bold text-lg shadow">🌸</div>
+        <div>
+          <h3 class="font-serif-brand text-2xl font-bold text-white">Encanto Eterno</h3>
+          <p class="text-xs text-pink-300">Flores de Cinta & Arte • Ramos eternos hechos con amor.</p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <a id="footer-whatsapp-link" href="https://wa.me/51999999999?text=Hola%20Encanto%20Eterno,%20quisiera%20hacer%20una%20consulta" target="_blank"
+           class="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold shadow-lg transition flex items-center gap-2 text-sm">
+          <span>💬 WhatsApp Directo:</span>
+          <span id="footer-whatsapp-display">+51 999 999 999</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a id="floating-whatsapp-link" href="https://wa.me/51999999999?text=Hola%20Encanto%20Eterno,%20me%20interesa%20un%20ramo" target="_blank"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl flex items-center justify-center text-2xl transition transform hover:scale-110"
+     title="Escríbenos por WhatsApp">
+    💬
+  </a>
+
+  <!-- MODAL 1: PROBADOR DE COLOR EN VIVO -->
+  <div id="color-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeColorModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-3 py-1 rounded-full mb-2">
+            ✨ Probador de Color en Vivo
+          </span>
+          <div class="relative rounded-2xl overflow-hidden border border-pink-200 bg-pink-50 aspect-square flex items-center justify-center">
+            <canvas id="recolor-canvas" class="w-full h-full object-cover"></canvas>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-2 text-center">
+            * Solo los pétalos cambian de color; papel y hojas mantienen su tono original.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <span id="modal-item-cat" class="text-xs font-bold uppercase text-pink-600">Rosas</span>
+            <h3 id="modal-item-title" class="text-2xl font-bold text-gray-900 font-serif-brand">Ramo de 7 Rosas</h3>
+            <p id="modal-item-desc" class="text-sm text-gray-600 mt-1"></p>
+          </div>
+
+          <div class="bg-pink-50/70 p-3.5 rounded-2xl border border-pink-100">
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="text-xs font-bold text-gray-800">Cantidad de flores:</label>
+              <input type="number" id="modal-qty-input" min="1" max="100" value="7" onchange="updateModalQty(this.value)" class="w-16 text-center font-bold text-sm border border-pink-300 rounded-lg py-1 bg-white">
+            </div>
+            <input type="range" id="modal-qty-slider" min="1" max="100" value="7" oninput="updateModalQty(this.value)" class="w-full accent-rose-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-2">Elige el color para las flores:</label>
+            <div class="flex flex-wrap gap-2" id="modal-color-swatches"></div>
+            <div class="mt-2.5 flex items-center gap-2">
+              <input type="color" id="modal-custom-color" value="#e11d48" oninput="applyModalPetalColor(this.value, 'Tono Personalizado')" class="w-9 h-9 rounded cursor-pointer border-0">
+              <span class="text-xs text-gray-600">Color: <strong id="modal-color-label" class="text-rose-600">Original</strong></span>
+              <button onclick="resetModalColor()" class="ml-auto text-xs underline text-gray-500 hover:text-rose-600">Original</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-bold text-gray-800">Precio Total:</span>
+              <span id="modal-total-price" class="text-2xl font-extrabold text-rose-600">S/ 50.00</span>
+            </div>
+            <p id="modal-deposit-note" class="hidden text-xs font-semibold text-amber-800 mt-1">
+              ⚠️ Ramo de 30+ flores: requiere 50% de adelanto (<span id="modal-deposit-val">S/ 0</span>).
+            </p>
+          </div>
+
+          <button onclick="proceedFromCatalogToCheckout()" class="w-full btn-vibrant text-white font-bold py-3.5 rounded-2xl shadow-lg">
+            Confirmar Ramo y Elegir Fecha de Entrega →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHECKOUT Y AGENDA -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+
+      <!-- PASO 1 -->
+      <div id="checkout-step-confirm">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-3 py-1 rounded-full mb-2">
+          Paso 1 de 2 • Resumen y Cotización
+        </span>
+        <h3 class="text-2xl font-bold text-gray-900 font-serif-brand">Confirma los detalles de tu ramo</h3>
+        <p class="text-sm text-gray-600 mt-1">Revisa el costo total antes de agendar la fecha de recojo o entrega.</p>
+
+        <div class="mt-5 p-4 rounded-2xl bg-pink-50/70 border border-pink-200 flex gap-4 items-center">
+          <img id="chk-preview-img" src="" alt="Ramo" class="w-24 h-24 rounded-xl object-cover border border-pink-300 bg-white">
+          <div class="flex-1 text-sm space-y-1">
+            <h4 id="chk-title" class="font-bold text-base text-gray-900">Ramo</h4>
+            <p class="text-gray-700"><strong>Cantidad:</strong> <span id="chk-qty">7</span> flores</p>
+            <p class="text-gray-700"><strong>Color:</strong> <span id="chk-color">Rojo</span></p>
+            <p id="chk-extras-row" class="text-gray-700"><strong>Detalles:</strong> <span id="chk-extras">-</span></p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-2xl bg-white border border-gray-200 space-y-2">
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Costo del ramo:</span>
+            <span id="chk-base-price" class="font-bold text-gray-900">S/ 50.00</span>
+          </div>
+          <div id="chk-deposit-box" class="hidden text-xs bg-amber-50 text-amber-900 p-2.5 rounded-xl border border-amber-200 font-semibold">
+            💡 Pedido grande (30+ flores): se solicita <strong>50% de adelanto (<span id="chk-deposit-amount">S/ 0</span>)</strong>.
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button onclick="closeCheckoutModal()" class="sm:w-1/3 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50">
+            Seguir Editando
+          </button>
+          <button onclick="goToScheduleStep()" class="sm:w-2/3 btn-vibrant text-white font-bold py-3 px-6 rounded-xl shadow-lg">
+            Sí, quiero hacer el pedido → Elegir Fecha
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2 -->
+      <div id="checkout-step-schedule" class="hidden">
+        <button onclick="backToConfirmStep()" class="text-xs font-bold text-rose-600 hover:underline mb-2">← Volver al resumen</button>
+        <span class="block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-3 py-1 rounded-full w-fit mb-2">
+          Paso 2 de 2 • Fecha de Recojo y Envío
+        </span>
+        <h3 class="text-2xl font-bold text-gray-900 font-serif-brand">¿Cuándo deseas recoger o recibir tu pedido?</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1">
+          Días disponibles sin recargo: <strong id="available-days-text" class="text-emerald-700">Miércoles, Viernes y Sábado</strong>.
+        </p>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Tu Nombre Completo *</label>
+            <input type="text" id="client-name" placeholder="Ej. Camila Mendoza" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:border-rose-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Tu WhatsApp / Teléfono *</label>
+            <input type="tel" id="client-phone" placeholder="Ej. 987 654 321" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:border-rose-500 outline-none">
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Selecciona la fecha deseada *</label>
+          <input type="date" id="delivery-date" onchange="evaluateDeliveryDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:border-rose-500 outline-none">
+        </div>
+
+        <div id="shipping-status-box" class="mt-3 p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm">
+          Selecciona una fecha arriba para verificar la tarifa de transporte.
+        </div>
+
+        <div class="mt-4">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Dedicatoria o nota adicional (opcional)</label>
+          <input type="text" id="client-note" placeholder="Ej. Tarjeta que diga: Feliz aniversario mi amor" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:border-rose-500 outline-none">
+        </div>
+
+        <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 space-y-1.5">
+          <div class="flex justify-between text-sm text-gray-700">
+            <span>Subtotal Ramo:</span>
+            <span id="final-subtotal">S/ 50.00</span>
+          </div>
+          <div class="flex justify-between text-sm text-gray-700">
+            <span>Recargo transporte:</span>
+            <span id="final-shipping">S/ 0.00</span>
+          </div>
+          <div class="border-t border-rose-200 pt-2 flex justify-between items-center">
+            <span class="font-bold text-gray-900">TOTAL A PAGAR:</span>
+            <span id="final-grand-total" class="text-2xl font-extrabold text-rose-600">S/ 50.00</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="submitOrder('email')" class="py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+            <span>📧 Enviar por Correo</span>
+          </button>
+          <button onclick="submitOrder('whatsapp')" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+            <span>💬 Enviar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PANEL DUEÑA -->
+  <div id="owner-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeOwnerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+
+      <div id="owner-login-view" class="max-w-sm mx-auto text-center py-6">
+        <span class="text-4xl">👑</span>
+        <h3 class="text-2xl font-bold text-gray-900 mt-2 font-serif-brand">Panel Dueña • Encanto Eterno</h3>
+        <p class="text-xs text-gray-500 mt-1">Ingresa tu clave para subir fotos o ver pedidos.</p>
+        <input type="password" id="owner-pass-input" placeholder="Clave (por defecto: regias2026)" class="mt-4 w-full px-4 py-2.5 rounded-xl border border-gray-300 text-center text-sm">
+        <button onclick="verifyOwnerPass()" class="mt-3 w-full btn-vibrant text-white font-bold py-2.5 rounded-xl">Entrar al Panel</button>
+      </div>
+
+      <div id="owner-dashboard-view" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-4">
+          <div>
+            <h3 class="text-2xl font-bold text-gray-900 font-serif-brand">Panel de Control</h3>
+            <p class="text-xs text-gray-500">Gestiona tus fotos y pedidos recibidos.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="switchOwnerTab('photos')" id="otab-photos" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">📸 Mis Fotos</button>
+            <button onclick="switchOwnerTab('orders')" id="otab-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700">📦 Pedidos (<span id="orders-count-badge">0</span>)</button>
+            <button onclick="switchOwnerTab('settings')" id="otab-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700">⚙️ Ajustes</button>
+          </div>
+        </div>
+
+        <div id="owner-tab-photos" class="space-y-6">
+          <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-200">
+            <h4 class="font-bold text-sm text-rose-900 mb-3">➕ Subir Nuevo Trabajo Realizado</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="new-work-title" placeholder="Nombre (ej. Ramo 12 Girasoles)" class="px-3 py-2 rounded-xl border border-pink-200 text-xs bg-white">
+              <select id="new-work-cat" class="px-3 py-2 rounded-xl border border-pink-200 text-xs bg-white">
+                <option value="rosas">Rosas</option>
+                <option value="girasoles">Girasoles</option>
+                <option value="tulipanes">Tulipanes</option>
+                <option value="peonias">Peonías</option>
+                <option value="plumerias">Plumerias</option>
+                <option value="margaritas">Margaritas</option>
+              </select>
+              <input type="number" id="new-work-qty" min="1" max="100" value="7" placeholder="Cant. flores" class="px-3 py-2 rounded-xl border border-pink-200 text-xs bg-white">
+              <input type="file" id="new-work-file" accept="image/*" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rose-600 file:text-white file:font-semibold">
+            </div>
+            <button onclick="addNewCatalogWork()" class="mt-3 px-5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">
+              Guardar en Galería
+            </button>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-sm text-gray-800 mb-2">Trabajos actuales:</h4>
+            <div id="owner-works-list" class="max-h-72 overflow-y-auto divide-y divide-gray-100 border border-gray-200 rounded-2xl"></div>
+          </div>
+        </div>
+
+        <div id="owner-tab-orders" class="hidden">
+          <div id="owner-orders-list" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <div id="owner-tab-settings" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">WhatsApp (con código 51)</label>
+              <input type="text" id="cfg-whatsapp" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Correo electrónico</label>
+              <input type="email" id="cfg-email" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2">Días disponibles:</label>
+            <div class="flex flex-wrap gap-2" id="cfg-days-checkboxes"></div>
+          </div>
+          <button onclick="saveBusinessSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">
+            Guardar Configuración
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      brandName: "Encanto Eterno",
+      whatsappNumber: "51999999999",
+      whatsappDisplay: "+51 999 999 999",
+      ownerEmail: "encantoeterno.flores@gmail.com",
+      ownerPassword: "regias2026",
+      availableWeekdays: [3, 5, 6] // Miércoles, Viernes, Sábado
+    };
+
+    let businessConfig = JSON.parse(localStorage.getItem('ee_config')) || DEFAULT_CONFIG;
+
+    // =========================================================================
+    // 2. TABLAS DE PRECIOS EXACTOS Y LÍMITES POR VARIEDAD
+    // =========================================================================
+    const FLOWER_LIMITS = {
+      rosas: 100,
+      girasoles: 12,
+      tulipanes: 30,
+      peonias: 100,
+      plumerias5: 100,
+      plumerias7: 100,
+      margaritas: 100
+    };
+
+    const EXACT_PRICES = {
+      rosas: {
+        1:10, 2:18, 3:25, 4:32, 5:38, 6:45, 7:50, 8:55, 9:60, 10:65,
+        11:70, 12:75, 13:80, 14:85, 15:90, 16:95, 17:100, 18:105, 19:110, 20:115,
+        21:120, 22:125, 23:130, 24:135, 25:140, 26:145, 27:150, 28:155, 29:160, 30:165,
+        31:170, 32:175, 33:180, 34:185, 35:190, 36:195, 37:200, 38:205, 39:210, 40:215,
+        41:220, 42:225, 43:230, 44:235, 45:240, 46:245, 47:250, 48:255, 49:260, 50:265,
+        51:270, 52:275, 53:280, 54:285, 55:290, 56:295, 57:300, 58:305, 59:310, 60:320,
+        61:330, 62:335, 63:340, 64:345, 65:350, 66:355, 67:360, 68:365, 69:370, 70:375,
+        71:380, 72:385, 73:390, 74:395, 75:400, 76:405, 77:410, 78:415, 79:420, 80:430,
+        81:440, 82:445, 83:450, 84:455, 85:460, 86:465, 87:470, 88:475, 89:480, 90:485,
+        91:490, 92:495, 93:500, 94:505, 95:510, 96:520, 97:530, 98:540, 99:550, 100:570
+      },
+      girasoles: {
+        1:12, 2:23, 3:33, 4:42, 5:50, 6:58, 7:66, 8:74, 9:82, 10:90, 11:98, 12:105
+      },
+      tulipanes: {
+        1:8, 2:13, 3:18, 4:23, 5:28, 6:33, 7:38, 8:43, 9:48, 10:53,
+        11:58, 12:63, 13:68, 14:73, 15:78, 16:83, 17:88, 18:93, 19:98, 20:103,
+        21:108, 22:113, 23:118, 24:123, 25:128, 26:133, 27:138, 28:143, 29:148, 30:153
+      },
+      plumerias5: {
+        1:7, 2:13, 3:19, 4:25, 5:31, 6:37, 7:43, 8:49, 9:55, 10:61,
+        11:67, 12:73, 13:79, 14:85, 15:91, 16:97, 17:103, 18:109, 19:115, 20:121,
+        21:127, 22:133, 23:139, 24:145, 25:151, 26:157, 27:163, 28:169, 29:175, 30:181,
+        31:187, 32:193, 33:199, 34:205, 35:211, 36:217, 37:223, 38:229, 39:235, 40:241,
+        41:247, 42:253, 43:259, 44:265, 45:271, 46:277, 47:283, 48:289, 49:295, 50:301,
+        51:307, 52:313, 53:319, 54:325, 55:331, 56:337, 57:343, 58:349, 59:355, 60:361,
+        61:367, 62:373, 63:379, 64:385, 65:391, 66:397, 67:403, 68:409, 69:415, 70:421,
+        71:427, 72:433, 73:439, 74:445, 75:451, 76:457, 77:463, 78:469, 79:475, 80:481,
+        81:487, 82:493, 83:499, 84:505, 85:511, 86:517, 87:523, 88:529, 89:535, 90:541,
+        91:547, 92:553, 93:559, 94:565, 95:571, 96:577, 97:583, 98:589, 99:595, 100:601
+      },
+      plumerias7: {
+        1:9, 2:17, 3:25, 4:33, 5:41, 6:49, 7:57, 8:65, 9:73, 10:81,
+        11:89, 12:97, 13:105, 14:113, 15:121, 16:129, 17:137, 18:145, 19:153, 20:161,
+        21:169, 22:177, 23:185, 24:193, 25:201, 26:209, 27:217, 28:225, 29:233, 30:241,
+        31:249, 32:257, 33:265, 34:273, 35:281, 36:289, 37:297, 38:305, 39:313, 40:321,
+        41:329, 42:337, 43:345, 44:353, 45:361, 46:369, 47:377, 48:385, 49:393, 50:401,
+        51:409, 52:417, 53:425, 54:433, 55:441, 56:449, 57:457, 58:465, 59:473, 60:481,
+        61:489, 62:497, 63:505, 64:513, 65:521, 66:529, 67:537, 68:545, 69:553, 70:561,
+        71:569, 72:577, 73:585, 74:593, 75:601, 76:609, 77:617, 78:625, 79:633, 80:641,
+        81:649, 82:657, 83:665, 84:673, 85:681, 86:689, 87:697, 88:705, 89:713, 90:721,
+        91:729, 92:737, 93:745, 94:753, 95:761, 96:769, 97:777, 98:785, 99:793, 100:809
+      },
+      peonias: {
+        1:12, 2:23, 3:34, 4:45, 5:55, 6:65, 7:75, 8:85, 9:95, 10:105,
+        11:114, 12:123, 13:132, 14:141, 15:150, 16:159, 17:168, 18:177, 19:186, 20:195,
+        21:204, 22:213, 23:222, 24:231, 25:240, 26:249, 27:258, 28:267, 29:276, 30:285,
+        31:293, 32:301, 33:309, 34:317, 35:325, 36:333, 37:341, 38:349, 39:357, 40:365,
+        41:374, 42:383, 43:392, 44:401, 45:410, 46:419, 47:428, 48:437, 49:446, 50:455,
+        51:463, 52:471, 53:479, 54:487, 55:495, 56:503, 57:511, 58:519, 59:527, 60:535,
+        61:543, 62:551, 63:559, 64:567, 65:575, 66:583, 67:591, 68:599, 69:607, 70:615,
+        71:622, 72:629, 73:636, 74:643, 75:650, 76:657, 77:664, 78:671, 79:678, 80:685,
+        81:692, 82:699, 83:706, 84:713, 85:720, 86:727, 87:734, 88:741, 89:748, 90:755,
+        91:762, 92:769, 93:776, 94:783, 95:790, 96:797, 97:804, 98:811, 99:818, 100:825
+      },
+      margaritas: {
+        1:8, 2:15, 3:22, 4:29, 5:36, 6:43, 7:50, 8:57, 9:64, 10:70,
+        11:76, 12:82, 13:88, 14:94, 15:100, 16:106, 17:112, 18:118, 19:124, 20:130,
+        21:136, 22:142, 23:148, 24:154, 25:160, 26:166, 27:172, 28:178, 29:184, 30:190,
+        31:195, 32:200, 33:205, 34:210, 35:215, 36:220, 37:225, 38:230, 39:235, 40:240,
+        41:245, 42:250, 43:255, 44:260, 45:265, 46:270, 47:275, 48:280, 49:285, 50:290,
+        51:295, 52:300, 53:305, 54:310, 55:315, 56:320, 57:325, 58:330, 59:335, 60:340,
+        61:344, 62:348, 63:352, 64:356, 65:360, 66:364, 67:368, 68:372, 69:376, 70:380,
+        71:384, 72:388, 73:392, 74:396, 75:400, 76:404, 77:408, 78:412, 79:416, 80:420,
+        81:425, 82:430, 83:435, 84:440, 85:445, 86:450, 87:455, 88:460, 89:465, 90:470,
+        91:474, 92:478, 93:482, 94:486, 95:490, 96:494, 97:498, 98:502, 99:506, 100:510
+      }
+    };
+
+    function getFlowerPrice(type, qty) {
+      const limit = FLOWER_LIMITS[type] || 100;
+      const q = Math.max(1, Math.min(limit, parseInt(qty) || 1));
+      if (type === 'plumerias') {
+        return EXACT_PRICES.plumerias5[q];
+      }
+      if (EXACT_PRICES[type] && EXACT_PRICES[type][q] !== undefined) {
+        return EXACT_PRICES[type][q];
+      }
+      return q * 8;
+    }
+
+    // =========================================================================
+    // 3. GENERADOR DE ILUSTRACIONES DE TRABAJOS
+    // =========================================================================
+    function createWorkArtDataURL(type, petalColor, paperColor, borderColor, count, hasButterfly = true, hasPearls = false) {
+      const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#fff5f8"/>
+            <stop offset="100%" stop-color="#fce7f3"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#bg)"/>
+        <polygon points="200,375 75,165 140,85 200,115 260,85 325,165" fill="${paperColor}" stroke="${borderColor}" stroke-width="5"/>
+        <polygon points="200,375 95,185 160,110 240,110 305,185" fill="${paperColor}" opacity="0.88" stroke="${borderColor}" stroke-width="3"/>
+        <ellipse cx="135" cy="185" rx="26" ry="12" transform="rotate(-35 135 185)" fill="#15803d"/>
+        <ellipse cx="265" cy="185" rx="26" ry="12" transform="rotate(35 265 185)" fill="#15803d"/>
+        ${renderClusterSVG(type, petalColor, count, hasPearls)}
+        <polygon points="200,382 118,245 200,285 282,245" fill="${paperColor}" stroke="${borderColor}" stroke-width="4"/>
+        <path d="M200,310 C172,292 162,326 200,316 C238,326 228,292 200,310 Z" fill="${borderColor}"/>
+        <circle cx="200" cy="312" r="6" fill="#fff"/>
+        ${hasButterfly ? `<g transform="translate(245,135) rotate(18)"><path d="M0,0 C-18,-22 -34,-6 -10,6 C-28,16 -14,30 0,10 C14,30 28,16 10,6 C34,-6 18,-22 0,0 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/></g>` : ''}
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function renderClusterSVG(type, color, count, hasPearls) {
+      const positions = count === 1 ? [[200, 195]] : count <= 3 ? [[200, 165], [165, 215], [235, 215]] : [[200, 150], [155, 180], [245, 180], [200, 200], [160, 230], [240, 230], [200, 245]];
+      return positions.map(([x, y]) => {
+        if (type === 'girasoles') {
+          let petals = '';
+          for (let i = 0; i < 14; i++) {
+            petals += `<ellipse cx="${x}" cy="${y - 24}" rx="7" ry="16" fill="${color}" stroke="#b45309" stroke-width="0.8" transform="rotate(${i * (360/14)} ${x} ${y})"/>`;
+          }
+          return `<g>${petals}<circle cx="${x}" cy="${y}" r="14" fill="#451a03"/></g>`;
+        }
+        if (type === 'tulipanes') {
+          return `<g transform="translate(${x},${y})"><path d="M-16,12 C-20,-12 -6,-26 0,-22 C6,-26 20,-12 16,12 Z" fill="${color}" stroke="#ffffff55" stroke-width="1"/></g>`;
+        }
+        return `<g><circle cx="${x}" cy="${y}" r="24" fill="${color}" stroke="#00000022" stroke-width="1"/>${hasPearls ? `<circle cx="${x}" cy="${y}" r="3.2" fill="#ffffff"/>` : ''}</g>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. CATÁLOGO INICIAL
+    // =========================================================================
+    const INITIAL_WORKS = [
+      { id: 1, title: "Ramo 7 Rosas Lila Perladas", category: "rosas", defaultQty: 7, baseColor: "#7e22ce", description: "7 rosas eternas lila con centro de perla y mariposas doradas.", img: createWorkArtDataURL('rosas', '#7e22ce', '#c084fc', '#f3e8ff', 7, true, true) },
+      { id: 2, title: "Ramo 12 Rosas Azul Rey", category: "rosas", defaultQty: 12, baseColor: "#1d4ed8", description: "Docena de rosas azul intenso con papel negro borde dorado.", img: createWorkArtDataURL('rosas', '#1d4ed8', '#1e293b', '#f8fafc', 12, true, false) },
+      { id: 3, title: "Ramo 3 Girasoles Dorados", category: "girasoles", defaultQty: 3, baseColor: "#facc15", description: "3 girasoles tejidos con cinta amarilla y centro marrón.", img: createWorkArtDataURL('girasoles', '#facc15', '#ffffff', '#d97706', 3, true, false) },
+      { id: 4, title: "Ramo 3 Tulipanes Pastel", category: "tulipanes", defaultQty: 3, baseColor: "#fbcfe8", description: "Tulipanes amarillo crema y rosa con papel blanco puntos dorados.", img: createWorkArtDataURL('tulipanes', '#fbcfe8', '#ffffff', '#eab308', 3, false, false) },
+      { id: 5, title: "Dúo de Peonías Rosa Bebé", category: "peonias", defaultQty: 2, baseColor: "#f9a8d4", description: "2 peonías de múltiples pétalos satinados en rosa suave.", img: createWorkArtDataURL('peonias', '#f9a8d4', '#fff1f2', '#f472b6', 2, false, false) },
+      { id: 6, title: "Ramo 7 Plumerias Crema", category: "plumerias", defaultQty: 7, baseColor: "#fef3c7", description: "7 plumerias de 5 pétalos crema con centro perla.", img: createWorkArtDataURL('plumerias', '#fef3c7', '#c4b5fd', '#a78bfa', 7, false, true) }
+    ];
+
+    let catalogWorks = JSON.parse(localStorage.getItem('ee_works')) || INITIAL_WORKS;
+    let receivedOrders = JSON.parse(localStorage.getItem('ee_orders')) || [];
+    let currentFilter = 'todos';
+
+    const CATEGORY_NAMES = {
+      rosas: '🌹 Rosas',
+      tulipanes: '🌷 Tulipanes',
+      girasoles: '🌻 Girasoles',
+      peonias: '🌸 Peonías',
+      plumerias: '🌺 Plumerias',
+      margaritas: '🌼 Margaritas'
+    };
+
+    function filterGallery(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white', 'text-gray-700');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-white', 'text-gray-700');
+        }
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const filtered = currentFilter === 'todos' ? catalogWorks : catalogWorks.filter(w => w.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-pink-100"><p class="font-bold text-gray-800">No hay trabajos en esta categoría</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(work => {
+        const price = getFlowerPrice(work.category, work.defaultQty);
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition border border-pink-100 flex flex-col group">
+            <div class="relative aspect-square overflow-hidden bg-pink-50">
+              <img src="${work.img}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-xs font-bold text-rose-700 shadow-sm">
+                ${CATEGORY_NAMES[work.category]}
+              </span>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow">
+                S/ ${price}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-lg text-gray-900 leading-snug font-serif-brand">${work.title}</h3>
+                <p class="text-xs text-gray-500 mt-1 line-clamp-2">${work.description || ''}</p>
+              </div>
+              <button onclick="openColorModal(${work.id})" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs transition flex items-center justify-center gap-1.5 border border-pink-200 hover:border-rose-600">
+                <span>🎨 Personalizar Color</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. PROBADOR DE COLOR EN VIVO
+    // =========================================================================
+    let activeModalWork = null;
+    let activeModalQty = 7;
+    let activeModalColorHex = null;
+    let activeModalColorName = 'Original';
+    let originalImageObj = null;
+
+    const COLOR_PALETTE = [
+      { name: 'Rojo Pasión', hex: '#dc2626' },
+      { name: 'Rosa Pastel', hex: '#f472b6' },
+      { name: 'Fucsia Intenso', hex: '#db2777' },
+      { name: 'Lila Lavanda', hex: '#9333ea' },
+      { name: 'Azul Rey', hex: '#1d4ed8' },
+      { name: 'Amarillo', hex: '#facc15' },
+      { name: 'Blanco', hex: '#f8fafc' },
+      { name: 'Vino', hex: '#881337' }
+    ];
+
+    function hexToHsl(hex) {
+      let r = parseInt(hex.slice(1, 3), 16) / 255;
+      let g = parseInt(hex.slice(3, 5), 16) / 255;
+      let b = parseInt(hex.slice(5, 7), 16) / 255;
+      let max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+      if (max === min) { h = s = 0; }
+      else {
+        let d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [h, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+      let r, g, b;
+      if (s === 0) { r = g = b = l; }
+      else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1; if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        let q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        let p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3); g = hue2rgb(p, q, h); b = hue2rgb(p, q, h - 1/3);
+      }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    function openColorModal(workId) {
+      const work = catalogWorks.find(w => w.id === workId);
+      if (!work) return;
+      activeModalWork = work;
+      activeModalQty = work.defaultQty || 7;
+      activeModalColorHex = null;
+      activeModalColorName = 'Original';
+
+      document.getElementById('modal-item-cat').textContent = CATEGORY_NAMES[work.category];
+      document.getElementById('modal-item-title').textContent = work.title;
+      document.getElementById('modal-item-desc').textContent = work.description || '';
+      document.getElementById('modal-qty-input').value = activeModalQty;
+      document.getElementById('modal-qty-slider').value = activeModalQty;
+      document.getElementById('modal-color-label').textContent = 'Original';
+
+      document.getElementById('modal-color-swatches').innerHTML = COLOR_PALETTE.map(c => `
+        <button onclick="applyModalPetalColor('${c.hex}', '${c.name}')" title="${c.name}" class="w-7 h-7 rounded-full border-2 border-white shadow hover:scale-110 transition" style="background-color: ${c.hex};"></button>
+      `).join('');
+
+      updateModalPriceUI();
+
+      const canvas = document.getElementById('recolor-canvas');
+      const ctx = canvas.getContext('2d');
+      originalImageObj = new Image();
+      originalImageObj.crossOrigin = "Anonymous";
+      originalImageObj.onload = () => {
+        canvas.width = 450; canvas.height = 450;
+        ctx.drawImage(originalImageObj, 0, 0, 450, 450);
+      };
+      originalImageObj.src = work.img;
+
+      document.getElementById('color-modal').classList.remove('hidden');
+    }
+
+    function closeColorModal() { document.getElementById('color-modal').classList.add('hidden'); }
+    function resetModalColor() {
+      activeModalColorHex = null; activeModalColorName = 'Original';
+      document.getElementById('modal-color-label').textContent = 'Original';
+      if (originalImageObj) {
+        const canvas = document.getElementById('recolor-canvas');
+        canvas.getContext('2d').drawImage(originalImageObj, 0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function applyModalPetalColor(targetHex, colorName) {
+      activeModalColorHex = targetHex; activeModalColorName = colorName;
+      document.getElementById('modal-color-label').textContent = colorName;
+      if (!originalImageObj || !activeModalWork) return;
+
+      const canvas = document.getElementById('recolor-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(originalImageObj, 0, 0, canvas.width, canvas.height);
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      const [baseH] = hexToHsl(activeModalWork.baseColor || '#dc2626');
+      const [targetH, targetS, targetL] = hexToHsl(targetHex);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const [h, s, l] = hexToHsl('#' + [r,g,b].map(x => x.toString(16).padStart(2,'0')).join(''));
+        if ((h > 0.22 && h < 0.44 && s > 0.25) || s < 0.18 || l > 0.94 || l < 0.08) continue;
+        let diff = Math.abs(h - baseH);
+        if (diff > 0.5) diff = 1 - diff;
+        if (diff < 0.14) {
+          let newL = l;
+          if (targetL > 0.88) newL = Math.min(0.95, l * 0.45 + 0.52);
+          const [nr, ng, nb] = hslToRgb(targetH, Math.min(1, targetS * 0.95 + 0.05), newL);
+          data[i] = nr; data[i+1] = ng; data[i+2] = nb;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function updateModalQty(val) {
+      activeModalQty = Math.max(1, Math.min(100, parseInt(val) || 1));
+      document.getElementById('modal-qty-input').value = activeModalQty;
+      updateModalPriceUI();
+    }
+
+    function updateModalPriceUI() {
+      if (!activeModalWork) return;
+      const price = getFlowerPrice(activeModalWork.category, activeModalQty);
+      document.getElementById('modal-total-price').textContent = `S/ ${price.toFixed(2)}`;
+      const depNote = document.getElementById('modal-deposit-note');
+      if (activeModalQty >= 30) {
+        depNote.classList.remove('hidden');
+        document.getElementById('modal-deposit-val').textContent = `S/ ${(price * 0.5).toFixed(2)}`;
+      } else { depNote.classList.add('hidden'); }
+    }
+
+    // =========================================================================
+    // 6. ESTUDIO "ARMA TU PROPIO RAMO" CON LÍMITES EXACTOS Y BOTONES 1, 2, 3...
+    // =========================================================================
+    const STUDIO_FLOWER_TYPES = [
+      { id: 'rosas', label: '🌹 Rosas', max: 100 },
+      { id: 'tulipanes', label: '🌷 Tulipanes', max: 30 },
+      { id: 'girasoles', label: '🌻 Girasoles', max: 12 },
+      { id: 'peonias', label: '🌸 Peonías', max: 100 },
+      { id: 'plumerias5', label: '🌺 Plumerias (5p)', max: 100 },
+      { id: 'plumerias7', label: '🌺 Plumerias (7p)', max: 100 },
+      { id: 'margaritas', label: '🌼 Margaritas', max: 100 }
+    ];
+
+    const KOREAN_PAPERS = [
+      { id: 'rosa', name: 'Rosa Pastel Borde Dorado', fill: '#fbcfe8', border: '#eab308', extra: 0 },
+      { id: 'negro', name: 'Negro Lujo Borde Dorado', fill: '#1e293b', border: '#fbbf24', extra: 0 },
+      { id: 'blanco', name: 'Blanco Perlado Borde Dorado', fill: '#ffffff', border: '#d97706', extra: 0 },
+      { id: 'lila', name: 'Lila Lavanda Translúcido', fill: '#ddd6fe', border: '#9333ea', extra: 0 },
+      { id: 'rojo', name: 'Rojo Pasión Translúcido', fill: '#fecaca', border: '#dc2626', extra: 0 }
+    ];
+
+    const STUDIO_ACCESSORIES = [
+      { id: 'mariposas', name: '🦋 Mariposas Doradas (x2)', price: 2 },
+      { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
+      { id: 'luces', name: '✨ Luces LED Cálidas', price: 5 },
+      { id: 'corona', name: '👑 Corona de Reina', price: 8 },
+      { id: 'tarjeta', name: '💌 Tarjeta Dedicatoria', price: 0 }
+    ];
+
+    let studioState = {
+      flowerType: 'rosas',
+      qty: 7,
+      colorHex: '#e11d48',
+      colorName: 'Rojo Pasión',
+      paperId: 'rosa',
+      accessories: ['mariposas', 'tarjeta']
+    };
+
+    function initStudioControls() {
+      const ftContainer = document.getElementById('studio-flower-types');
+      ftContainer.innerHTML = STUDIO_FLOWER_TYPES.map(ft => `
+        <button onclick="setStudioFlowerType('${ft.id}')" data-ft="${ft.id}"
+                class="ft-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${studioState.flowerType === ft.id ? 'bg-rose-600 text-white border-rose-600 shadow' : 'bg-white text-gray-700 border-pink-200 hover:border-rose-400'}">
+          ${ft.label}
+        </button>
+      `).join('');
+
+      document.getElementById('studio-color-swatches').innerHTML = COLOR_PALETTE.map(c => `
+        <button onclick="setStudioColor('${c.hex}', '${c.name}')" title="${c.name}" class="w-9 h-9 rounded-full border-2 border-white shadow-md hover:scale-110 transition" style="background-color: ${c.hex};"></button>
+      `).join('');
+
+      document.getElementById('studio-paper-options').innerHTML = KOREAN_PAPERS.map(p => `
+        <button onclick="setStudioPaper('${p.id}')" data-paper="${p.id}"
+                class="paper-btn p-3 rounded-2xl border text-left transition flex items-center gap-2.5 ${studioState.paperId === p.id ? 'border-rose-600 bg-rose-50 ring-2 ring-rose-300' : 'border-gray-200 bg-white hover:border-pink-300'}">
+          <span class="w-6 h-6 rounded-full shrink-0 border-2" style="background-color:${p.fill}; border-color:${p.border};"></span>
+          <span class="text-xs font-bold text-gray-800 leading-tight">${p.name}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('studio-accessories-options').innerHTML = STUDIO_ACCESSORIES.map(a => {
+        const checked = studioState.accessories.includes(a.id);
+        return `
+          <label class="flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition ${checked ? 'border-rose-500 bg-rose-50/70' : 'border-gray-200 bg-white'}">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStudioAccessory('${a.id}')" class="accent-rose-600 w-4 h-4">
+              <span class="text-xs font-bold text-gray-800">${a.name}</span>
+            </div>
+            <span class="text-xs font-extrabold ${a.price === 0 ? 'text-emerald-600' : 'text-rose-600'}">${a.price === 0 ? 'Gratis' : '+S/ ' + a.price}</span>
+          </label>
+        `;
+      }).join('');
+
+      updateStudioLimitsAndButtons();
+      renderStudioPreview();
+    }
+
+    function setStudioFlowerType(type) {
+      studioState.flowerType = type;
+      const ftObj = STUDIO_FLOWER_TYPES.find(f => f.id === type);
+      if (studioState.qty > ftObj.max) {
+        studioState.qty = ftObj.max;
+      }
+      initStudioControls();
+    }
+
+    function updateStudioLimitsAndButtons() {
+      const ftObj = STUDIO_FLOWER_TYPES.find(f => f.id === studioState.flowerType) || STUDIO_FLOWER_TYPES[0];
+      const maxLimit = ftObj.max;
+
+      document.getElementById('flower-limit-label').textContent = `Cantidad (Límite: 1 a ${maxLimit} flores):`;
+      const inputEl = document.getElementById('studio-qty-input');
+      inputEl.max = maxLimit;
+      if (parseInt(inputEl.value) > maxLimit) inputEl.value = maxLimit;
+      studioState.qty = Math.min(maxLimit, parseInt(inputEl.value) || 1);
+      inputEl.value = studioState.qty;
+
+      // Generar botones numéricos uno por uno (1, 2, 3...) hasta el límite de la flor
+      const quickBtnsContainer = document.getElementById('studio-quick-qty-buttons');
+      let buttonsHtml = '';
+      for (let i = 1; i <= maxLimit; i++) {
+        const isActive = studioState.qty === i;
+        buttonsHtml += `
+          <button onclick="setStudioQty(${i})" class="w-8 h-8 rounded-lg text-xs font-bold transition ${isActive ? 'bg-rose-600 text-white shadow' : 'bg-white text-gray-700 hover:bg-rose-100 border border-pink-100'}">
+            ${i}
+          </button>
+        `;
+      }
+      quickBtnsContainer.innerHTML = buttonsHtml;
+
+      // Enlace de WhatsApp para cantidad especial fuera de lo usual
+      const waUrl = `https://wa.me/${businessConfig.whatsappNumber}?text=${encodeURIComponent('Hola Encanto Eterno, deseo cotizar una cantidad especial de ' + ftObj.label + ' fuera del límite estándar.')}`;
+      document.getElementById('special-whatsapp-btn').href = waUrl;
+    }
+
+    function setStudioQty(val) {
+      const ftObj = STUDIO_FLOWER_TYPES.find(f => f.id === studioState.flowerType) || STUDIO_FLOWER_TYPES[0];
+      studioState.qty = Math.max(1, Math.min(ftObj.max, parseInt(val) || 1));
+      document.getElementById('studio-qty-input').value = studioState.qty;
+      updateStudioLimitsAndButtons();
+      renderStudioPreview();
+    }
+
+    function setStudioColor(hex, name) {
+      studioState.colorHex = hex; studioState.colorName = name;
+      document.getElementById('studio-color-name').textContent = name;
+      renderStudioPreview();
+    }
+
+    function setStudioPaper(paperId) { studioState.paperId = paperId; initStudioControls(); }
+    function toggleStudioAccessory(accId) {
+      if (studioState.accessories.includes(accId)) {
+        studioState.accessories = studioState.accessories.filter(id => id !== accId);
+      } else { studioState.accessories.push(accId); }
+      initStudioControls();
+    }
+
+    function renderStudioPreview() {
+      const paper = KOREAN_PAPERS.find(p => p.id === studioState.paperId) || KOREAN_PAPERS[0];
+      const fObj = STUDIO_FLOWER_TYPES.find(f => f.id === studioState.flowerType) || STUDIO_FLOWER_TYPES[0];
+      const basePrice = getFlowerPrice(studioState.flowerType, studioState.qty);
+
+      let accTotal = 0;
+      studioState.accessories.forEach(id => {
+        const found = STUDIO_ACCESSORIES.find(a => a.id === id);
+        if (found) accTotal += found.price;
+      });
+      const grandTotal = basePrice + paper.extra + accTotal;
+
+      document.getElementById('studio-badge-qty').textContent = `${studioState.qty} ${studioState.qty === 1 ? 'flor' : 'flores'}`;
+      document.getElementById('summary-flower-label').textContent = `${studioState.qty} ${fObj.label.replace(/^[^\s]+\s/, '')}`;
+      document.getElementById('summary-flowers-price').textContent = `S/ ${basePrice.toFixed(2)}`;
+      document.getElementById('summary-paper-label').textContent = paper.name.split(' ')[0];
+      document.getElementById('summary-acc-price').textContent = `S/ ${accTotal.toFixed(2)}`;
+      document.getElementById('summary-total-price').textContent = `S/ ${grandTotal.toFixed(2)}`;
+
+      const depNote = document.getElementById('studio-deposit-note');
+      if (studioState.qty >= 30) {
+        depNote.classList.remove('hidden');
+        document.getElementById('studio-deposit-amount').textContent = `S/ ${(grandTotal * 0.5).toFixed(2)}`;
+      } else { depNote.classList.add('hidden'); }
+
+      // Dibujar SVG del ramo
+      document.getElementById('svg-paper-back').innerHTML = `
+        <polygon points="200,395 65,165 135,75 200,110 265,75 335,165" fill="${paper.fill}" stroke="${paper.border}" stroke-width="5"/>
+        <polygon points="200,395 88,185 155,105 245,105 312,185" fill="${paper.fill}" opacity="0.9" stroke="${paper.border}" stroke-width="3"/>
+      `;
+
+      document.getElementById('svg-leaves').innerHTML = `
+        <ellipse cx="128" cy="180" rx="28" ry="12" transform="rotate(-35 128 180)" fill="#15803d"/>
+        <ellipse cx="272" cy="180" rx="28" ry="12" transform="rotate(35 272 180)" fill="#15803d"/>
+      `;
+
+      const visualCount = Math.min(24, studioState.qty);
+      const coords = [];
+      if (visualCount === 1) { coords.push([200, 195]); }
+      else {
+        const rings = visualCount <= 4 ? [visualCount] : visualCount <= 10 ? [3, visualCount - 3] : [4, 8, visualCount - 12];
+        rings.forEach((n, idx) => {
+          const radius = idx === 0 ? 28 : idx === 1 ? 58 : 84;
+          for (let i = 0; i < n; i++) {
+            const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+            coords.push([200 + Math.cos(angle) * radius, 195 + Math.sin(angle) * radius * 0.85]);
+          }
+        });
+      }
+
+      const baseType = studioState.flowerType.startsWith('plumerias') ? 'plumerias' : studioState.flowerType;
+      const hasPearls = studioState.accessories.includes('perlas');
+
+      document.getElementById('svg-flowers').innerHTML = coords.map(([x, y]) => {
+        if (baseType === 'girasoles') {
+          return `<g><circle cx="${x}" cy="${y}" r="16" fill="${studioState.colorHex}" stroke="#b45309" stroke-width="1"/><circle cx="${x}" cy="${y}" r="8" fill="#451a03"/></g>`;
+        }
+        return `<g>
+          <circle cx="${x}" cy="${y}" r="19" fill="${studioState.colorHex}" stroke="#00000022" stroke-width="1"/>
+          ${hasPearls ? `<circle cx="${x}" cy="${y}" r="2.8" fill="#ffffff"/>` : ''}
+        </g>`;
+      }).join('');
+
+      document.getElementById('svg-paper-front').innerHTML = `
+        <polygon points="200,400 112,250 200,295 288,250" fill="${paper.fill}" stroke="${paper.border}" stroke-width="4"/>
+        <path d="M200,320 C168,300 158,338 200,326 C242,338 232,300 200,320 Z" fill="${paper.border}"/>
+        <circle cx="200" cy="322" r="6" fill="#fff"/>
+      `;
+
+      let accSVG = '';
+      if (studioState.accessories.includes('corona')) {
+        accSVG += `<g transform="translate(200,98)"><polygon points="-24,12 -28,-10 -12,2 0,-16 12,2 28,-10 24,12" fill="#fbbf24" stroke="#b45309" stroke-width="2"/></g>`;
+      }
+      if (studioState.accessories.includes('mariposas')) {
+        accSVG += `<g transform="translate(132,135) rotate(-20)"><path d="M0,0 C-16,-20 -30,-5 -8,5 C-24,14 -12,26 0,8 C12,26 24,14 8,5 C30,-5 16,-20 0,0 Z" fill="#fbbf24"/></g>`;
+      }
+      document.getElementById('svg-accessories').innerHTML = accSVG;
+    }
+
+    // =========================================================================
+    // 7. CHECKOUT Y ENVÍO
+    // =========================================================================
+    let currentOrderDraft = null;
+    let calculatedShippingFee = 0;
+    let shippingReasonText = '';
+
+    function proceedFromCatalogToCheckout() {
+      if (!activeModalWork) return;
+      const canvas = document.getElementById('recolor-canvas');
+      const price = getFlowerPrice(activeModalWork.category, activeModalQty);
+      currentOrderDraft = {
+        source: 'Catálogo',
+        title: activeModalWork.title,
+        category: activeModalWork.category,
+        qty: activeModalQty,
+        colorName: activeModalColorName,
+        extras: `Modelo (${CATEGORY_NAMES[activeModalWork.category]})`,
+        basePrice: price,
+        previewImg: canvas.toDataURL('image/png')
+      };
+      closeColorModal();
+      openCheckoutModal();
+    }
+
+    function orderFromStudio() {
+      const fObj = STUDIO_FLOWER_TYPES.find(f => f.id === studioState.flowerType);
+      const paper = KOREAN_PAPERS.find(p => p.id === studioState.paperId);
+      const basePrice = getFlowerPrice(studioState.flowerType, studioState.qty);
+      const accNames = []; let accPrice = 0;
+      studioState.accessories.forEach(id => {
+        const a = STUDIO_ACCESSORIES.find(x => x.id === id);
+        if (a) { accNames.push(a.name); accPrice += a.price; }
+      });
+
+      const svgEl = document.getElementById('bouquet-svg');
+      const previewUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(new XMLSerializer().serializeToString(svgEl));
+
+      currentOrderDraft = {
+        source: 'Ramo Personalizado',
+        title: `Ramo Personalizado (${fObj.label.replace(/^[^\s]+\s/, '')})`,
+        category: studioState.flowerType,
+        qty: studioState.qty,
+        colorName: studioState.colorName,
+        extras: `Papel: ${paper.name}${accNames.length ? ' • Accesorios: ' + accNames.join(', ') : ''}`,
+        basePrice: basePrice + paper.extra + accPrice,
+        previewImg: previewUrl
+      };
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      if (!currentOrderDraft) return;
+      document.getElementById('checkout-step-confirm').classList.remove('hidden');
+      document.getElementById('checkout-step-schedule').classList.add('hidden');
+      document.getElementById('chk-preview-img').src = currentOrderDraft.previewImg;
+      document.getElementById('chk-title').textContent = currentOrderDraft.title;
+      document.getElementById('chk-qty').textContent = currentOrderDraft.qty;
+      document.getElementById('chk-color').textContent = currentOrderDraft.colorName;
+      document.getElementById('chk-extras').textContent = currentOrderDraft.extras;
+      document.getElementById('chk-base-price').textContent = `S/ ${currentOrderDraft.basePrice.toFixed(2)}`;
+
+      const depBox = document.getElementById('chk-deposit-box');
+      if (currentOrderDraft.qty >= 30) {
+        depBox.classList.remove('hidden');
+        document.getElementById('chk-deposit-amount').textContent = `S/ ${(currentOrderDraft.basePrice * 0.5).toFixed(2)}`;
+      } else { depBox.classList.add('hidden'); }
+
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function goToScheduleStep() {
+      document.getElementById('checkout-step-confirm').classList.add('hidden');
+      document.getElementById('checkout-step-schedule').classList.remove('hidden');
+      const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      document.getElementById('available-days-text').textContent = businessConfig.availableWeekdays.map(d => dayNames[d]).join(', ');
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('delivery-date');
+      dateInput.min = today; if (!dateInput.value) dateInput.value = today;
+      evaluateDeliveryDate();
+    }
+    function backToConfirmStep() {
+      document.getElementById('checkout-step-schedule').classList.add('hidden');
+      document.getElementById('checkout-step-confirm').classList.remove('hidden');
+    }
+
+    function evaluateDeliveryDate() {
+      const dateVal = document.getElementById('delivery-date').value;
+      const box = document.getElementById('shipping-status-box');
+      if (!dateVal || !currentOrderDraft) return;
+      const [y, m, d] = dateVal.split('-').map(Number);
+      const weekday = new Date(y, m - 1, d).getDay();
+      const isAvailableDay = businessConfig.availableWeekdays.includes(weekday);
+      const ordersOnSameDate = receivedOrders.filter(o => o.deliveryDate === dateVal).length;
+
+      if (isAvailableDay) {
+        calculatedShippingFee = 0; shippingReasonText = 'Día disponible (Sin recargo)';
+        box.className = 'mt-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm';
+        box.innerHTML = `✅ <strong>¡Fecha disponible!</strong> Envío gratuito (<strong>S/ 0.00</strong>).`;
+      } else if (ordersOnSameDate >= 3) {
+        calculatedShippingFee = 5; shippingReasonText = 'Día no disponible con 3+ pedidos (+S/ 5)';
+        box.className = 'mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm';
+        box.innerHTML = `🛵 <strong>Ruta compartida:</strong> Ya hay ${ordersOnSameDate} pedidos ese día, recargo de <strong>S/ 5.00</strong>.`;
+      } else {
+        calculatedShippingFee = 14; shippingReasonText = 'Día no disponible exclusivo (+S/ 14)';
+        box.className = 'mt-3 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm';
+        box.innerHTML = `🚕 <strong>Pedido exclusivo:</strong> Recargo de transporte de <strong>S/ 14.00</strong>.`;
+      }
+
+      const grandTotal = currentOrderDraft.basePrice + calculatedShippingFee;
+      document.getElementById('final-subtotal').textContent = `S/ ${currentOrderDraft.basePrice.toFixed(2)}`;
+      document.getElementById('final-shipping').textContent = `S/ ${calculatedShippingFee.toFixed(2)}`;
+      document.getElementById('final-grand-total').textContent = `S/ ${grandTotal.toFixed(2)}`;
+    }
+
+    function submitOrder(channel) {
+      const clientName = document.getElementById('client-name').value.trim();
+      const clientPhone = document.getElementById('client-phone').value.trim();
+      const deliveryDate = document.getElementById('delivery-date').value;
+      const clientNote = document.getElementById('client-note').value.trim();
+
+      if (!clientName || !clientPhone || !deliveryDate) { alert('Completa tu nombre, teléfono y fecha.'); return; }
+      const grandTotal = currentOrderDraft.basePrice + calculatedShippingFee;
+      const newOrder = {
+        id: Date.now(), clientName, clientPhone, deliveryDate, clientNote,
+        ...currentOrderDraft, shippingFee: calculatedShippingFee, shippingReason: shippingReasonText, grandTotal
+      };
+
+      receivedOrders.unshift(newOrder);
+      localStorage.setItem('ee_orders', JSON.stringify(receivedOrders));
+
+      const messageBody = `🌸 *NUEVO PEDIDO - ENCANTO ETERNO* 🌸\n• *Cliente:* ${clientName} (${clientPhone})\n• *Modelo:* ${newOrder.title}\n• *Cantidad:* ${newOrder.qty} flores\n• *Color:* ${newOrder.colorName}\n• *Detalles:* ${newOrder.extras}\n• *Fecha:* ${deliveryDate}\n• *Transporte:* S/ ${calculatedShippingFee.toFixed(2)}\n• *TOTAL:* S/ ${grandTotal.toFixed(2)}${clientNote ? '\n• *Nota:* ' + clientNote : ''}`;
+
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/${businessConfig.whatsappNumber}?text=${encodeURIComponent(messageBody)}`, '_blank');
+      } else {
+        window.location.href = `mailto:${businessConfig.ownerEmail}?subject=${encodeURIComponent('Nuevo Pedido - ' + clientName)}&body=${encodeURIComponent(messageBody)}`;
+      }
+      closeCheckoutModal();
+      alert('¡Pedido registrado con éxito!');
+    }
+
+    // =========================================================================
+    // 8. PANEL DUEÑA
+    // =========================================================================
+    function openOwnerModal() {
+      document.getElementById('owner-modal').classList.remove('hidden');
+      document.getElementById('owner-login-view').classList.remove('hidden');
+      document.getElementById('owner-dashboard-view').classList.add('hidden');
+    }
+    function closeOwnerModal() { document.getElementById('owner-modal').classList.add('hidden'); }
+    function verifyOwnerPass() {
+      if (document.getElementById('owner-pass-input').value === businessConfig.ownerPassword) {
+        document.getElementById('owner-login-view').classList.add('hidden');
+        document.getElementById('owner-dashboard-view').classList.remove('hidden');
+        renderOwnerDashboard();
+      } else { alert('Clave incorrecta'); }
+    }
+    function switchOwnerTab(tab) {
+      ['photos', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`owner-tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`otab-${t}`).className = t === tab ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white' : 'px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700';
+      });
+    }
+    function renderOwnerDashboard() {
+      document.getElementById('orders-count-badge').textContent = receivedOrders.length;
+      document.getElementById('owner-works-list').innerHTML = catalogWorks.map(w => `
+        <div class="p-3 flex items-center justify-between gap-3 bg-white">
+          <div class="flex items-center gap-3">
+            <img src="${w.img}" class="w-12 h-12 rounded-xl object-cover border">
+            <div><p class="text-xs font-bold text-gray-900">${w.title}</p><p class="text-[11px] text-gray-500">${CATEGORY_NAMES[w.category]} • ${w.defaultQty} flores</p></div>
+          </div>
+          <button onclick="deleteCatalogWork(${w.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">🗑️</button>
+        </div>
+      `).join('');
+
+      document.getElementById('owner-orders-list').innerHTML = receivedOrders.length === 0 ? '<p class="text-center text-sm text-gray-500 py-8">No hay pedidos aún.</p>' : receivedOrders.map(o => `
+        <div class="p-4 rounded-2xl border border-pink-200 bg-pink-50/40 flex gap-3 items-start">
+          <img src="${o.previewImg}" class="w-16 h-16 rounded-xl object-cover border bg-white">
+          <div class="flex-1 text-xs space-y-1">
+            <div class="flex justify-between font-bold text-gray-900"><span>${o.clientName} (${o.clientPhone})</span><span class="text-rose-600 text-sm">S/ ${o.grandTotal.toFixed(2)}</span></div>
+            <p><strong>Ramo:</strong> ${o.title} (${o.qty} flores) • ${o.deliveryDate}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cfg-whatsapp').value = businessConfig.whatsappNumber;
+      document.getElementById('cfg-email').value = businessConfig.ownerEmail;
+      const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      document.getElementById('cfg-days-checkboxes').innerHTML = days.map((d, idx) => `
+        <label class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer ${businessConfig.availableWeekdays.includes(idx) ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-white'}">
+          <input type="checkbox" value="${idx}" class="cfg-day-chk" ${businessConfig.availableWeekdays.includes(idx) ? 'checked' : ''}> ${d}
+        </label>
+      `).join('');
+    }
+
+    function deleteCatalogWork(id) {
+      catalogWorks = catalogWorks.filter(w => w.id !== id);
+      localStorage.setItem('ee_works', JSON.stringify(catalogWorks));
+      renderGallery(); renderOwnerDashboard();
+    }
+
+    function addNewCatalogWork() {
+      const title = document.getElementById('new-work-title').value.trim();
+      const category = document.getElementById('new-work-cat').value;
+      const defaultQty = parseInt(document.getElementById('new-work-qty').value) || 7;
+      const file = document.getElementById('new-work-file').files[0];
+      if (!title || !file) { alert('Completa el título y la foto'); return; }
+      const reader = new FileReader();
+      reader.onload = e => {
+        catalogWorks.unshift({ id: Date.now(), title, category, defaultQty, baseColor: '#dc2626', description: 'Trabajo hecho a mano.', img: e.target.result });
+        localStorage.setItem('ee_works', JSON.stringify(catalogWorks));
+        renderGallery(); renderOwnerDashboard(); alert('¡Trabajo agregado!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveBusinessSettings() {
+      businessConfig.whatsappNumber = document.getElementById('cfg-whatsapp').value.trim().replace(/\D/g, '');
+      businessConfig.whatsappDisplay = '+' + businessConfig.whatsappNumber;
+      businessConfig.ownerEmail = document.getElementById('cfg-email').value.trim();
+      businessConfig.availableWeekdays = Array.from(document.querySelectorAll('.cfg-day-chk:checked')).map(c => parseInt(c.value));
+      localStorage.setItem('ee_config', JSON.stringify(businessConfig));
+      alert('¡Ajustes guardados!');
+    }
+
+    // Inicialización
+    renderGallery();
+    initStudioControls();
+  </script>
+</body>
+</html>
