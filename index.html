@@ -1084,6 +1084,37 @@
       } else { depNote.classList.add('hidden'); }
     }
 
+    <!-- SECCIÓN AUTOMÁTICA DE EVENTOS (Se activa 30 días antes) -->
+<section id="eventos-especiales-section" class="hidden max-w-6xl mx-auto px-4 py-10 my-6 bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 rounded-3xl border-2 border-pink-200 shadow-lg">
+  <div class="text-center mb-6">
+    <span id="evento-badge" class="inline-block bg-rose-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm mb-2">
+      ✨ Campaña Especial Activa
+    </span>
+    <h2 id="evento-titulo" class="text-3xl md:text-4xl font-extrabold text-gray-900">
+      Especial de Temporada
+    </h2>
+    <p id="evento-descripcion" class="text-gray-600 mt-2 max-w-2xl mx-auto text-sm md:text-base">
+      Sorprende en esta fecha especial con detalles eternos hechos a mano.
+    </p>
+    <p id="evento-countdown" class="text-rose-600 font-semibold text-sm mt-2"></p>
+  </div>
+
+  <!-- Opción especial de Carrito Hot Wheels -->
+  <div class="max-w-xl mx-auto bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🏎️</span>
+      <div>
+        <h4 class="font-bold text-gray-900 text-sm md:text-base">¿Quieres agregar un carrito Hot Wheels?</h4>
+        <p class="text-xs text-gray-500">Ideal para Día del Novio, Día del Padre o amantes de los autos (+S/ 10.00).</p>
+      </div>
+    </div>
+    <label class="inline-flex items-center cursor-pointer shrink-0">
+      <input type="checkbox" id="addon-hotwheels" onchange="actualizarTotalesYReglas()" class="w-5 h-5 text-rose-600 rounded focus:ring-rose-500">
+      <span class="ml-2 text-sm font-bold text-gray-800">+ S/ 10</span>
+    </label>
+  </div>
+</section>
+    
     // =========================================================================
     // 6. ESTUDIO "ARMA TU PROPIO RAMO"
     // =========================================================================
@@ -1569,6 +1600,109 @@
     renderGallery();
     initStudioControls();
     syncContactLinksOnPage();
+    // --- CONFIGURACIÓN DE CAMPAÑAS EN PERÚ ---
+const CAMPANAS_PERU = [
+  { nombre: "Especial de San Valentín 💘", mes: 2, dia: 14, desc: "Ramos eternos rojos y personalizados para celebrar el amor.", hotwheelsSugerido: false },
+  { nombre: "Especial Día de la Madre 💐", mes: 5, dia: 10, desc: "El regalo eterno que mamá merece, hecho pétalo a pétalo.", hotwheelsSugerido: false },
+  { nombre: "Especial Día del Padre 👔", mes: 6, dia: 21, desc: "Detalles únicos y ramos con carritos Hot Wheels para papá.", hotwheelsSugerido: true },
+  { nombre: "Especial Día de la Novia 🌸", mes: 8, dia: 1, desc: "Sorpréndela con flores que nunca se marchitan.", hotwheelsSugerido: false },
+  { nombre: "Especial Flores Amarillas 🌻", mes: 9, dia: 21, desc: "Este 21 de septiembre regala luz, alegría y flores amarillas eternas.", hotwheelsSugerido: false },
+  { nombre: "Especial Día del Novio & Hot Wheels 🏎️", mes: 10, dia: 3, desc: "Arma su ramo favorito y agrégale un carrito Hot Wheels.", hotwheelsSugerido: true },
+  { nombre: "Especial Flores Moradas 💜", mes: 11, dia: 9, desc: "Elegancia y magia en cada pétalo morado eterno.", hotwheelsSugerido: false },
+  { nombre: "Especial Flores Azules 💙", mes: 12, dia: 15, desc: "Un detalle inolvidable en tonos azules intensos.", hotwheelsSugerido: false }
+];
+
+function verificarCampanaActiva() {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const anioActual = hoy.getFullYear();
+
+  const seccion = document.getElementById('eventos-especiales-section');
+  if (!seccion) return;
+
+  for (const campana of CAMPANAS_PERU) {
+    let fechaEvento = new Date(anioActual, campana.mes - 1, campana.dia);
+    // Si la fecha ya pasó este año, evaluar la del próximo año
+    if (fechaEvento < hoy) {
+      fechaEvento = new Date(anioActual + 1, campana.mes - 1, campana.dia);
+    }
+
+    const diffTiempo = fechaEvento - hoy;
+    const diasRestantes = Math.ceil(diffTiempo / (1000 * 60 * 60 * 24));
+
+    if (diasRestantes >= 0 && diasRestantes <= 30) {
+      seccion.classList.remove('hidden');
+      document.getElementById('evento-titulo').textContent = campana.nombre;
+      document.getElementById('evento-descripcion').textContent = campana.desc;
+      document.getElementById('evento-countdown').textContent = 
+        diasRestantes === 0 
+          ? "¡Hoy es el gran día! Consulta disponibilidad inmediata." 
+          : `⏳ ¡Faltan solo ${diasRestantes} días para esta fecha especial!`;
+      break;
+    }
+  }
+}
+
+// --- EVALUACIÓN DE URGENCIA Y BLOQUEO POR TAMAÑO ---
+function evaluarUrgenciaYRestricciones(cantidadFlores, fechaEntregaStr) {
+  if (!fechaEntregaStr) return { bloqueado: false, recargoUrgencia: 0, mensaje: "" };
+
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const [anio, mes, dia] = fechaEntregaStr.split('-').map(Number);
+  const fechaEntrega = new Date(anio, mes - 1, dia);
+
+  const diasAnticipacion = Math.ceil((fechaEntrega - hoy) / (1000 * 60 * 60 * 24));
+
+  // 1. Ramo Gigante (60 a 100+ flores): Mínimo 5 días obligatorios
+  if (cantidadFlores >= 60 && diasAnticipacion < 5) {
+    return {
+      bloqueado: true,
+      recargoUrgencia: 0,
+      mensaje: `🚫 No podemos tomar un pedido tan grande (${cantidadFlores} flores) con solo ${Math.max(0, diasAnticipacion)} día(s) de anticipación. Por ser un trabajo artesanal detallado, requiere mínimo 5 días.`
+    };
+  }
+
+  // 2. Ramo Grande (30 a 59 flores): Menos de 4 días -> recargo S/ 25
+  if (cantidadFlores >= 30 && cantidadFlores < 60 && diasAnticipacion < 4) {
+    return {
+      bloqueado: false,
+      recargoUrgencia: 25,
+      mensaje: `⚡ Pedido urgente de ramo grande: se aplicará un recargo de +S/ 25 por entrega con poca anticipación.`
+    };
+  }
+
+  // 3. Ramo Mediano (13 a 29 flores): Menos de 3 días -> recargo S/ 18
+  if (cantidadFlores >= 13 && cantidadFlores < 30 && diasAnticipacion < 3) {
+    return {
+      bloqueado: false,
+      recargoUrgencia: 18,
+      mensaje: `⚡ Pedido urgente de ramo mediano: se aplicará un recargo de +S/ 18 por entrega con poca anticipación.`
+    };
+  }
+
+  // 4. Ramo Pequeño (1 a 12 flores): Menos de 2 días -> recargo S/ 8
+  if (cantidadFlores >= 1 && cantidadFlores < 13 && diasAnticipacion < 2) {
+    return {
+      bloqueado: false,
+      recargoUrgencia: 8,
+      mensaje: `⚡ Pedido de última hora: se aplicará un recargo de +S/ 8 por elaboración rápida.`
+    };
+  }
+
+  return { bloqueado: false, recargoUrgencia: 0, mensaje: "" };
+}
+
+// Función puente para conectar Hot Wheels (+S/ 10) y urgencia al resumen de tu página
+function actualizarTotalesYReglas() {
+  const tieneHotWheels = document.getElementById('addon-hotwheels')?.checked || false;
+  const costoHotWheels = tieneHotWheels ? 10 : 0;
+  // Aquí puedes sumar costoHotWheels y el recargoUrgencia de evaluarUrgenciaYRestricciones() a tu variable total final
+  if (typeof updateSummary === 'function') updateSummary();
+}
+
+// Ejecutar revisión de campañas apenas cargue la página
+document.addEventListener('DOMContentLoaded', verificarCampanaActiva);
   </script>
 </body>
 </html>
