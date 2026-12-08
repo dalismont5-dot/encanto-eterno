@@ -1105,14 +1105,30 @@
       { id: 'rojo', name: 'Rojo Pasión Translúcido', fill: '#fecaca', border: '#dc2626', extra: 0 }
     ];
 
-    function calcularMariposasPorCantidad(cantidadFlores) {
-  if (cantidadFlores <= 6) return 1;
-  if (cantidadFlores <= 12) return 2;
-  if (cantidadFlores <= 29) return 3;
-  if (cantidadFlores <= 59) return 5;
-  return 7; // 60 o más flores
-}
+function obtenerDetalleMariposas(cantidadFlores) {
+  let mariposas = 1;
+  let precio = 2; // 1 mariposa -> cubre costo y deja margen
 
+  if (cantidadFlores <= 6) {
+    mariposas = 1;
+    precio = 2;
+  } else if (cantidadFlores <= 12) {
+    mariposas = 2;
+    precio = 3;
+  } else if (cantidadFlores <= 29) {
+    mariposas = 3;
+    precio = 4.5;
+  } else if (cantidadFlores <= 59) {
+    mariposas = 5;
+    precio = 7;
+  } else {
+    mariposas = 7; // 60 o más flores
+    precio = 9.5;
+  }
+
+  return { mariposas, precio };
+}
+    
 const STUDIO_ACCESSORIES = [
   { id: 'mariposas', name: '🦋 Mariposas Doradas (según ramo)', price: 2 },
   { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
