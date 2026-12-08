@@ -1570,5 +1570,14 @@
     initStudioControls();
     syncContactLinksOnPage();
   </script>
+  <script>
+// Función segura para calcular mariposas según tamaño
+function calcularMariposasPorCantidad(cantidadFlores) {
+  if (cantidadFlores <= 6) return 1;
+  if (cantidadFlores <= 12) return 2;
+  if (cantidadFlores <= 29) return 3;
+  if (cantidadFlores <= 59) return 5;
+  return 7; // 60 o más flores
+}
 </body>
 </html>
