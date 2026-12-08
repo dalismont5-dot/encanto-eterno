@@ -1424,9 +1424,9 @@
         box.className = 'mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm';
         box.innerHTML = `🛵 <strong>Ruta compartida:</strong> Ya hay ${ordersOnSameDate} pedidos ese día, recargo de <strong>S/ 5.00</strong>.`;
       } else {
-        calculatedShippingFee = 14; shippingReasonText = 'Día no disponible exclusivo (+S/ 14)';
+        calculatedShippingFee = 14; shippingReasonText = 'Día no disponible exclusivo (+S/ 10)';
         box.className = 'mt-3 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm';
-        box.innerHTML = `🚕 <strong>Pedido exclusivo:</strong> Recargo de transporte de <strong>S/ 14.00</strong>.`;
+        box.innerHTML = `🚕 <strong>Pedido exclusivo:</strong> Recargo de transporte de <strong>S/ 10.00</strong>.`;
       }
 
       const grandTotal = currentOrderDraft.basePrice + calculatedShippingFee;
