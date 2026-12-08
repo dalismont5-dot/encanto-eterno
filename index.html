@@ -1105,39 +1105,39 @@
       { id: 'rojo', name: 'Rojo Pasión Translúcido', fill: '#fecaca', border: '#dc2626', extra: 0 }
     ];
 
-const detalleMariposas = obtenerDetalleMariposas(cantidadFlores);
-// detalleMariposas.mariposas -> número de mariposas (1, 2, 3, 5 o 7)
-// detalleMariposas.precio    -> precio en soles (2, 3, 4.5, 7 o 9.5)
-  let mariposas = 1;
-  let precio = 2; // 1 mariposa -> cubre costo y deja margen
+function obtenerDetalleMariposas(cantidadFlores) {
+      const q = Math.max(1, parseInt(cantidadFlores) || 1);
+      if (q <= 6) return { mariposas: 1, precio: 2 };       // costo ~0.90 -> margen limpio
+      if (q <= 12) return { mariposas: 2, precio: 3 };      // costo ~1.80 -> margen limpio
+      if (q <= 29) return { mariposas: 3, precio: 4.5 };    // costo ~2.70 -> margen limpio
+      if (q <= 59) return { mariposas: 5, precio: 7 };      // costo ~4.50 -> margen limpio
+      return { mariposas: 7, precio: 9.5 };                 // 60+ flores, costo ~6.30 -> margen limpio
+    }
 
-  if (cantidadFlores <= 6) {
-    mariposas = 1;
-    precio = 2;
-  } else if (cantidadFlores <= 12) {
-    mariposas = 2;
-    precio = 3;
-  } else if (cantidadFlores <= 29) {
-    mariposas = 3;
-    precio = 4.5;
-  } else if (cantidadFlores <= 59) {
-    mariposas = 5;
-    precio = 7;
-  } else {
-    mariposas = 7; // 60 o más flores
-    precio = 9.5;
-  }
+    function getAccessoryPrice(accId, qty) {
+      if (accId === 'mariposas') {
+        return obtenerDetalleMariposas(qty).precio;
+      }
+      const found = STUDIO_ACCESSORIES.find(a => a.id === accId);
+      return found ? found.price : 0;
+    }
 
-  return { mariposas, precio };
-}
-    
-const STUDIO_ACCESSORIES = [
-  { id: 'mariposas', name: '🦋 Mariposas Doradas (según ramo)', price: 2 },
-  { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
-  { id: 'luces', name: '✨ Luces LED Cálidas', price: 5 },
-  { id: 'corona', name: '👑 Corona de Reina', price: 8 },
-  { id: 'tarjeta', name: '💌 Tarjeta Dedicatoria', price: 0 }
-];
+    function getAccessoryLabel(accId, qty) {
+      if (accId === 'mariposas') {
+        const { mariposas } = obtenerDetalleMariposas(qty);
+        return `🦋 Mariposas Doradas (x${mariposas})`;
+      }
+      const found = STUDIO_ACCESSORIES.find(a => a.id === accId);
+      return found ? found.name : '';
+    }
+
+    const STUDIO_ACCESSORIES = [
+      { id: 'mariposas', name: '🦋 Mariposas Doradas', price: 2 },
+      { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
+      { id: 'luces', name: '✨ Luces LED Cálidas', price: 5 },
+      { id: 'corona', name: '👑 Corona de Reina', price: 8 },
+      { id: 'tarjeta', name: '💌 Tarjeta Dedicatoria', price: 0 }
+    ];
 
     let studioState = {
       flowerType: 'rosas',
@@ -1450,7 +1450,7 @@ const STUDIO_ACCESSORIES = [
         box.className = 'mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm';
         box.innerHTML = `🛵 <strong>Ruta compartida:</strong> Ya hay ${ordersOnSameDate} pedidos ese día, recargo de <strong>S/ 5.00</strong>.`;
       } else {
-        calculatedShippingFee = 14; shippingReasonText = 'Día no disponible exclusivo (+S/ 10)';
+        calculatedShippingFee = 10; shippingReasonText = 'Día no disponible exclusivo (+S/ 10)';
         box.className = 'mt-3 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm';
         box.innerHTML = `🚕 <strong>Pedido exclusivo:</strong> Recargo de transporte de <strong>S/ 10.00</strong>.`;
       }
