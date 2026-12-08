@@ -1105,7 +1105,9 @@
       { id: 'rojo', name: 'Rojo Pasión Translúcido', fill: '#fecaca', border: '#dc2626', extra: 0 }
     ];
 
-function obtenerDetalleMariposas(cantidadFlores) {
+const detalleMariposas = obtenerDetalleMariposas(cantidadFlores);
+// detalleMariposas.mariposas -> número de mariposas (1, 2, 3, 5 o 7)
+// detalleMariposas.precio    -> precio en soles (2, 3, 4.5, 7 o 9.5)
   let mariposas = 1;
   let precio = 2; // 1 mariposa -> cubre costo y deja margen
 
