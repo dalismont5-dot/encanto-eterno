@@ -163,7 +163,7 @@
         <input id="hotwheels-quantity" type="number" min="1" step="1" value="1" oninput="updateHotWheelsQuantity(this.value)" class="w-20 rounded-xl border border-amber-300 bg-white px-3 py-2 text-center font-bold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400">
         <span id="hotwheels-price-label" class="text-sm font-semibold text-amber-900">S/ 10.00</span>
       </div>
-      <p id="hotwheels-limit-note" class="mt-2 text-xs text-amber-800">Cada carrito cuesta S/ 10.00. En ramos de hasta 12 flores se permite máximo 1 carrito.</p>
+      <p id="hotwheels-limit-note" class="mt-2 text-xs text-amber-800">Cada carrito cuesta S/ 10.00. En ramos de hasta 5 flores se permite máximo 1 carrito.</p>
     </div>
     <p class="text-center text-xs text-gray-500 mt-3">Las fechas de campaña sin día fijo se pueden seleccionar durante todo el año. Cada carrito Hot Wheels tiene un costo adicional de S/ 10.00.</p>
   </section>
@@ -1880,12 +1880,12 @@ const STUDIO_ACCESSORIES = [
           if (selectedSpecialOccasion === 'Día de los carritos Hot Wheels') {
             const flowerCount = getOrderFlowerCount(currentOrderDraft);
             let carQuantity = Math.max(1, Math.floor(Number(selectedHotWheelsQuantity) || 1));
-            if (flowerCount <= 12) {
+            if (flowerCount <= 5) {
               carQuantity = 1;
               selectedHotWheelsQuantity = 1;
               updateHotWheelsQuantity(1);
               const note = document.getElementById('hotwheels-limit-note');
-              if (note) note.textContent = 'Para este ramo pequeño (hasta 12 flores), se permite máximo 1 carrito. Cada carrito cuesta S/ 10.00.';
+              if (note) note.textContent = 'Para este ramo pequeño (hasta 5 flores), se permite máximo 1 carrito. Cada carrito cuesta S/ 10.00.';
             }
             const carSurcharge = carQuantity * 10;
             currentOrderDraft.basePrice += carSurcharge;
