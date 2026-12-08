@@ -153,7 +153,15 @@
       <span id="selected-occasion-label" class="text-sm text-gray-600">Ninguna ocasión seleccionada</span>
       <button type="button" onclick="clearSpecialOccasion()" class="text-xs underline text-rose-600">Quitar selección</button>
     </div>
-    <p class="text-center text-xs text-gray-500 mt-3">Las fechas de campaña sin día fijo se pueden seleccionar durante todo el año. El recargo de Hot Wheels cubre el costo del carrito.</p>
+    <div id="hotwheels-quantity-box" class="hidden max-w-md mx-auto mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-center">
+      <label for="hotwheels-quantity" class="block text-sm font-bold text-amber-950">¿Cuántos carritos Hot Wheels deseas agregar?</label>
+      <div class="mt-2 flex items-center justify-center gap-3">
+        <input id="hotwheels-quantity" type="number" min="1" step="1" value="1" oninput="updateHotWheelsQuantity(this.value)" class="w-20 rounded-xl border border-amber-300 bg-white px-3 py-2 text-center font-bold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400">
+        <span id="hotwheels-price-label" class="text-sm font-semibold text-amber-900">S/ 10.00</span>
+      </div>
+      <p id="hotwheels-limit-note" class="mt-2 text-xs text-amber-800">Cada carrito cuesta S/ 10.00. En ramos de hasta 12 flores se permite máximo 1 carrito.</p>
+    </div>
+    <p class="text-center text-xs text-gray-500 mt-3">Las fechas de campaña sin día fijo se pueden seleccionar durante todo el año. Cada carrito Hot Wheels tiene un costo adicional de S/ 10.00.</p>
   </section>
 
   <!-- SECCIÓN 2: ESTUDIO "ARMA TU PROPIO RAMO" -->
@@ -1664,6 +1672,7 @@ const STUDIO_ACCESSORIES = [
     // 9. FUNCIONES NUEVAS: OCASIONES, RAMOS MIXTOS Y PEDIDOS URGENTES
     // =========================================================================
     let selectedSpecialOccasion = '';
+    let selectedHotWheelsQuantity = 1;
     let mixedStudioState = {
       flowers: {},
       paperId: 'rosa',
@@ -1676,15 +1685,39 @@ const STUDIO_ACCESSORIES = [
 
     function selectSpecialOccasion(name) {
       selectedSpecialOccasion = name;
-      document.getElementById('selected-occasion-label').textContent = 'Ocasión seleccionada: ' + name + (name === 'Día de los carritos Hot Wheels' ? ' (+S/ 10)' : '');
+      const isHotWheels = name === 'Día de los carritos Hot Wheels';
+      document.getElementById('selected-occasion-label').textContent = 'Ocasión seleccionada: ' + name + (isHotWheels ? ' (S/ 10 por carrito)' : '');
+      const hotBox = document.getElementById('hotwheels-quantity-box');
+      if (hotBox) hotBox.classList.toggle('hidden', !isHotWheels);
+      if (isHotWheels) {
+        selectedHotWheelsQuantity = Math.max(1, Number(document.getElementById('hotwheels-quantity')?.value || 1));
+        updateHotWheelsQuantity(selectedHotWheelsQuantity);
+      }
       document.querySelectorAll('.occasion-card').forEach(card => card.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-50'));
       const btn = Array.from(document.querySelectorAll('.occasion-card')).find(el => el.textContent.includes(name));
       if (btn) btn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50');
     }
 
+    function updateHotWheelsQuantity(value) {
+      const input = document.getElementById('hotwheels-quantity');
+      let quantity = Math.floor(Number(value));
+      if (!Number.isFinite(quantity) || quantity < 1) quantity = 1;
+      selectedHotWheelsQuantity = quantity;
+      if (input && String(input.value) !== String(quantity)) input.value = quantity;
+      const price = document.getElementById('hotwheels-price-label');
+      if (price) price.textContent = `S/ ${(quantity * 10).toFixed(2)}`;
+    }
+
     function clearSpecialOccasion() {
       selectedSpecialOccasion = '';
+      selectedHotWheelsQuantity = 1;
       document.getElementById('selected-occasion-label').textContent = 'Ninguna ocasión seleccionada';
+      const hotBox = document.getElementById('hotwheels-quantity-box');
+      if (hotBox) hotBox.classList.add('hidden');
+      const hotInput = document.getElementById('hotwheels-quantity');
+      if (hotInput) hotInput.value = 1;
+      const hotPrice = document.getElementById('hotwheels-price-label');
+      if (hotPrice) hotPrice.textContent = 'S/ 10.00';
       document.querySelectorAll('.occasion-card').forEach(card => card.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-50'));
     }
 
@@ -1841,9 +1874,20 @@ const STUDIO_ACCESSORIES = [
           currentOrderDraft.occasion = selectedSpecialOccasion;
           currentOrderDraft.extras += ` • Ocasión: ${selectedSpecialOccasion}`;
           if (selectedSpecialOccasion === 'Día de los carritos Hot Wheels') {
-            currentOrderDraft.basePrice += 10;
-            currentOrderDraft.extras += ' • Carrito Hot Wheels (+S/ 10.00)';
-            currentOrderDraft.hotWheelsSurcharge = 10;
+            const flowerCount = getOrderFlowerCount(currentOrderDraft);
+            let carQuantity = Math.max(1, Math.floor(Number(selectedHotWheelsQuantity) || 1));
+            if (flowerCount <= 12) {
+              carQuantity = 1;
+              selectedHotWheelsQuantity = 1;
+              updateHotWheelsQuantity(1);
+              const note = document.getElementById('hotwheels-limit-note');
+              if (note) note.textContent = 'Para este ramo pequeño (hasta 12 flores), se permite máximo 1 carrito. Cada carrito cuesta S/ 10.00.';
+            }
+            const carSurcharge = carQuantity * 10;
+            currentOrderDraft.basePrice += carSurcharge;
+            currentOrderDraft.extras += ` • ${carQuantity} carrito${carQuantity === 1 ? '' : 's'} Hot Wheels (+S/ ${carSurcharge.toFixed(2)})`;
+            currentOrderDraft.hotWheelsQuantity = carQuantity;
+            currentOrderDraft.hotWheelsSurcharge = carSurcharge;
           }
         }
         currentOrderDraft.occasionApplied = true;
