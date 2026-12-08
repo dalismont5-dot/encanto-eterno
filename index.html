@@ -1079,17 +1079,11 @@
       document.getElementById('modal-total-price').textContent = `S/ ${price.toFixed(2)}`;
       const depNote = document.getElementById('modal-deposit-note');
       if (activeModalQty >= 30) {
-        depNotext-center mb-6">
-    <span id="evento-badge" class="inline-block bg-rose-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm mb-2">
-      ✨ Campaña Especial Activa
-    </span>
-    <h2 id="evento-titulo" class="text-3xl md:text-4xl font-extrabold text-gray-900">
-      Especial de Temporada
-    </h2>e.classList.remove('hidden');
+        depNote.classList.remove('hidden');
         document.getElementById('modal-deposit-val').textContent = `S/ ${(price * 0.5).toFixed(2)}`;
       } else { depNote.classList.add('hidden'); }
     }
-    
+
     // =========================================================================
     // 6. ESTUDIO "ARMA TU PROPIO RAMO"
     // =========================================================================
