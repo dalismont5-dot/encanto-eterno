@@ -1105,13 +1105,21 @@
       { id: 'rojo', name: 'Rojo Pasión Translúcido', fill: '#fecaca', border: '#dc2626', extra: 0 }
     ];
 
-    const STUDIO_ACCESSORIES = [
-      { id: 'mariposas', name: '🦋 Mariposas Doradas (x2)', price: 2 },
-      { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
-      { id: 'luces', name: '✨ Luces LED Cálidas', price: 5 },
-      { id: 'corona', name: '👑 Corona de Reina', price: 8 },
-      { id: 'tarjeta', name: '💌 Tarjeta Dedicatoria', price: 0 }
-    ];
+    function calcularMariposasPorCantidad(cantidadFlores) {
+  if (cantidadFlores <= 6) return 1;
+  if (cantidadFlores <= 12) return 2;
+  if (cantidadFlores <= 29) return 3;
+  if (cantidadFlores <= 59) return 5;
+  return 7; // 60 o más flores
+}
+
+const STUDIO_ACCESSORIES = [
+  { id: 'mariposas', name: '🦋 Mariposas Doradas (según ramo)', price: 2 },
+  { id: 'perlas', name: '🤍 Perlas Centrales', price: 2 },
+  { id: 'luces', name: '✨ Luces LED Cálidas', price: 5 },
+  { id: 'corona', name: '👑 Corona de Reina', price: 8 },
+  { id: 'tarjeta', name: '💌 Tarjeta Dedicatoria', price: 0 }
+];
 
     let studioState = {
       flowerType: 'rosas',
@@ -1570,14 +1578,5 @@
     initStudioControls();
     syncContactLinksOnPage();
   </script>
-  <script>
-// Función segura para calcular mariposas según tamaño
-function calcularMariposasPorCantidad(cantidadFlores) {
-  if (cantidadFlores <= 6) return 1;
-  if (cantidadFlores <= 12) return 2;
-  if (cantidadFlores <= 29) return 3;
-  if (cantidadFlores <= 59) return 5;
-  return 7; // 60 o más flores
-}
 </body>
 </html>
