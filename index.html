@@ -1561,6 +1561,17 @@ const STUDIO_ACCESSORIES = [
       document.getElementById('owner-login-view').classList.remove('hidden');
       document.getElementById('owner-dashboard-view').classList.add('hidden');
     }
+    // Permitir abrir el Panel Dueña mediante #panel
+function checkOwnerPanelHash() {
+  if (window.location.hash === '#panel') {
+    openOwnerModal();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', checkOwnerPanelHash);
+window.addEventListener('hashchange', checkOwnerPanelHash);
+
+checkOwnerPanelHash();
     function closeOwnerModal() { document.getElementById('owner-modal').classList.add('hidden'); }
     function verifyOwnerPass() {
       if (document.getElementById('owner-pass-input').value === businessConfig.ownerPassword) {
